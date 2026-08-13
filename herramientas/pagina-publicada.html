@@ -1,0 +1,2977 @@
+<title>Chac Mool — Mundial Literario</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2306210f'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23d4a537' stroke-width='6'/%3E%3Cpath d='M50 30v40M30 50h40' stroke='%23d4a537' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+/* css/base.css */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   base.css · variables, tipografía, layout general, HUD y navegación
+   ===================================================================== */
+
+:root{
+  /* Paleta */
+  --verde-abismo:#03100a;
+  --verde-noche:#062012;
+  --verde-cancha:#0a3a1e;
+  --verde:#0e7a3c;
+  --verde-vivo:#19c063;
+  --blanco:#f1f5f0;
+  --blanco-suave:#c6d2c6;
+  --gris:#8d9a8d;
+  --rojo:#c8102e;
+  --rojo-vivo:#ef2242;
+  --oro:#d9b25a;
+  --oro-claro:#f0d79a;
+  --piedra:#6f675a;
+  --piedra-clara:#a9a091;
+  --negro:#050906;
+
+  /* Superficies */
+  --panel:rgba(6,24,14,.72);
+  --panel-solido:rgba(4,16,9,.94);
+  --borde:rgba(217,178,90,.28);
+  --borde-fuerte:rgba(217,178,90,.6);
+
+  /* Tipografía */
+  --titular:"Archivo Black","Arial Black","Helvetica Neue",Impact,system-ui,sans-serif;
+  --texto:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+
+  /* Medidas */
+  --hud-alto:clamp(56px,7vh,78px);
+  --barra-alto:clamp(56px,8vh,74px);
+  --radio:14px;
+  --sombra:0 18px 50px rgba(0,0,0,.55);
+  --transicion:.45s cubic-bezier(.22,.9,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:var(--texto);
+  color:var(--blanco);
+  background:var(--verde-abismo);
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:var(--hud-alto) 1fr var(--barra-alto);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,h4{margin:0;font-family:var(--titular);font-weight:900;letter-spacing:-.01em;line-height:.98;text-transform:uppercase}
+p{margin:0}
+button{font-family:inherit;color:inherit}
+
+::selection{background:var(--oro);color:var(--negro)}
+
+/* Scrollbar discreta */
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(217,178,90,.28);border-radius:9px}
+
+/* =====================================================================
+   HUD SUPERIOR · MARCADOR
+   ===================================================================== */
+.hud{
+  position:relative;z-index:40;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:0 clamp(12px,2vw,26px);
+  background:linear-gradient(180deg,rgba(3,16,10,.96),rgba(3,16,10,.35));
+  border-bottom:1px solid var(--borde);
+  backdrop-filter:blur(6px);
+}
+
+.marcador{
+  display:flex;align-items:stretch;min-width:0;
+  border:1px solid var(--borde);
+  border-radius:6px;
+  overflow:hidden;
+  background:rgba(3,14,8,.85);
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+  transform:translateZ(0);
+}
+.marcador-torneo{
+  display:flex;align-items:center;
+  padding:0 12px;
+  font-family:var(--titular);
+  font-size:clamp(8px,.85vw,11px);
+  letter-spacing:.16em;
+  color:var(--negro);
+  background:linear-gradient(160deg,var(--oro),#a9822f);
+  writing-mode:horizontal-tb;
+}
+.marcador-cuerpo{display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:0 clamp(8px,1.2vw,18px)}
+.equipo{display:flex;align-items:center;gap:8px}
+.equipo-nombre{
+  font-family:var(--titular);
+  font-size:clamp(10px,1.15vw,15px);
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+.equipo-visita .equipo-nombre{color:var(--blanco-suave);opacity:.75}
+.bandera{display:inline-flex;width:26px;height:17px;border:1px solid rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.bandera i{flex:1}
+.bandera i:nth-child(1){background:#046a38}
+.bandera i:nth-child(2){background:#fff}
+.bandera i:nth-child(3){background:#c8102e}
+
+.tanteo{display:flex;align-items:center;gap:6px;font-family:var(--titular);font-size:clamp(16px,2vw,26px)}
+.tanteo b{
+  min-width:1.1em;text-align:center;
+  transition:color .3s,transform .3s;
+}
+.tanteo em{opacity:.45;font-style:normal}
+.tanteo b.pulso{color:var(--oro);transform:scale(1.35)}
+
+.marcador-reloj{
+  display:flex;align-items:center;
+  padding:0 12px;
+  background:rgba(200,16,46,.9);
+  font-family:var(--titular);font-size:clamp(12px,1.4vw,18px);
+  letter-spacing:.04em;
+}
+.marcador-reloj i{font-style:normal;opacity:.7;margin-left:1px}
+
+.hud-acciones{display:flex;gap:8px}
+.btn-icono{
+  width:clamp(32px,3.4vw,42px);height:clamp(32px,3.4vw,42px);
+  display:grid;place-items:center;
+  font-size:clamp(13px,1.5vw,17px);
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--borde);
+  border-radius:8px;cursor:pointer;
+  transition:var(--transicion);
+}
+.btn-icono:hover{background:rgba(217,178,90,.18);border-color:var(--borde-fuerte);transform:translateY(-1px)}
+.btn-icono.activo{background:var(--oro);color:var(--negro);border-color:var(--oro)}
+
+/* =====================================================================
+   ESCENARIO
+   ===================================================================== */
+.escenario{
+  position:relative;z-index:20;
+  overflow-y:auto;overflow-x:hidden;
+  padding:clamp(14px,2.4vh,30px) clamp(16px,3.5vw,54px);
+  display:flex;
+}
+.escenario:focus{outline:none}
+
+.escena{
+  width:100%;max-width:1400px;margin:auto;
+  transform-origin:top center;
+  transition:transform .35s ease;
+}
+/* El contenido va dentro de un envoltorio para que la animación de
+   entrada no pise el ajuste automático de escala (ver app.js). */
+.escena-int{
+  animation:entraEscena .55s cubic-bezier(.2,.85,.3,1) both;
+}
+@keyframes entraEscena{
+  from{opacity:0;transform:translateY(18px) scale(.995)}
+  to{opacity:1;transform:none}
+}
+
+/* =====================================================================
+   BARRA INFERIOR · NAVEGACIÓN
+   ===================================================================== */
+.barra{
+  position:relative;z-index:40;
+  display:flex;align-items:center;gap:clamp(10px,2vw,22px);
+  padding:0 clamp(12px,2vw,26px);
+  background:linear-gradient(0deg,rgba(3,16,10,.97),rgba(3,16,10,.35));
+  border-top:1px solid var(--borde);
+  backdrop-filter:blur(6px);
+}
+
+.btn-nav{
+  padding:clamp(9px,1.3vh,13px) clamp(14px,1.8vw,26px);
+  font-family:var(--titular);
+  font-size:clamp(10px,1.05vw,14px);
+  letter-spacing:.1em;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--borde);
+  border-radius:6px;cursor:pointer;
+  transition:var(--transicion);
+  white-space:nowrap;
+}
+.btn-nav:hover:not(:disabled){background:rgba(217,178,90,.2);border-color:var(--borde-fuerte)}
+.btn-nav:disabled{opacity:.28;cursor:not-allowed}
+.btn-nav-primario{
+  background:linear-gradient(135deg,var(--verde),#0a5b2c);
+  border-color:rgba(25,192,99,.55);
+  box-shadow:0 6px 22px rgba(14,122,60,.35);
+}
+.btn-nav-primario:hover{background:linear-gradient(135deg,var(--verde-vivo),var(--verde));transform:translateY(-1px)}
+
+.progreso{flex:1;display:flex;gap:4px;align-items:center;min-width:0}
+.progreso span{
+  flex:1;height:4px;border-radius:2px;
+  background:rgba(255,255,255,.14);
+  transition:var(--transicion);
+}
+.progreso span.vista{background:rgba(217,178,90,.55)}
+.progreso span.actual{background:var(--oro);box-shadow:0 0 12px rgba(217,178,90,.8);height:7px}
+
+.barra-info{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;white-space:nowrap}
+.barra-info #faseActual{font-family:var(--titular);font-size:clamp(9px,.95vw,12px);letter-spacing:.14em;color:var(--oro)}
+.barra-contador{font-size:clamp(9px,.9vw,11px);color:var(--gris);letter-spacing:.08em}
+
+/* =====================================================================
+   MODO PRESENTADOR
+   ===================================================================== */
+.presentador{
+  position:fixed;left:16px;bottom:calc(var(--barra-alto) + 14px);z-index:60;
+  width:min(380px,32vw);
+  padding:14px 16px 12px;
+  background:var(--panel-solido);
+  border:1px solid var(--borde-fuerte);
+  border-left:4px solid var(--oro);
+  border-radius:10px;
+  box-shadow:var(--sombra);
+  font-size:13px;line-height:1.45;
+  animation:entraEscena .3s both;
+}
+.presentador[hidden]{display:none}
+.presentador header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.presentador-tag{font-family:var(--titular);font-size:10px;letter-spacing:.18em;color:var(--oro)}
+.presentador-cerrar{background:none;border:none;cursor:pointer;font-size:14px;opacity:.6}
+.presentador-cerrar:hover{opacity:1}
+.presentador-linea{font-size:12px;color:var(--blanco-suave);margin-bottom:3px}
+.presentador-linea b{font-family:var(--titular);font-size:10px;letter-spacing:.12em;color:var(--gris);margin-right:6px}
+.presentador-nota{
+  margin-top:8px;padding-top:8px;
+  border-top:1px dashed rgba(217,178,90,.3);
+  color:var(--blanco);
+}
+.presentador-teclas{margin-top:10px;font-size:10.5px;color:var(--gris);letter-spacing:.03em}
+
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+.oculto{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width:900px){
+  .marcador-torneo{display:none}
+  .equipo-visita .equipo-nombre{display:none}
+  .presentador{width:calc(100vw - 32px);left:16px}
+  .barra-info{display:none}
+}
+@media (max-width:620px){
+  .btn-nav{padding:9px 12px;font-size:10px}
+  .progreso{display:none}
+  .hud{gap:8px;padding:0 10px}
+  .hud-acciones{gap:6px}
+  .btn-icono{width:30px;height:30px;font-size:13px}
+  .marcador-cuerpo{gap:7px;padding:0 8px}
+  .marcador-reloj{padding:0 8px}
+}
+@media (max-width:480px){
+  .equipo-local .equipo-nombre{display:none}
+}
+
+/* Modo compacto para notebooks de pantalla baja (1366×768 y similares).
+   Reduce alturas y tipografías para que cada etapa quepa sin scroll. */
+@media (max-height:820px){
+  :root{--hud-alto:50px;--barra-alto:52px}
+  .escenario{padding:10px clamp(14px,2.6vw,34px)}
+  .titular{font-size:clamp(24px,3.9vw,46px)}
+  .titular-medio{font-size:clamp(20px,2.8vw,34px)}
+  .bajada{font-size:clamp(13px,1.25vw,16px)}
+  .panel{padding:10px 13px}
+  .panel p{font-size:clamp(12px,1.02vw,14.5px);line-height:1.42}
+  .panel-titulo{font-size:11px;margin-bottom:5px}
+  .rotulo{margin-bottom:7px;padding:4px 14px 4px 10px}
+  .linea-oro{margin:7px 0}
+  .puntos li,.recorrido-item{padding:7px 11px;font-size:clamp(12px,1.02vw,14.5px)}
+  .opcion{padding:9px 13px;font-size:clamp(12.5px,1.1vw,15px)}
+  .carta{padding:10px 13px}
+  .carta-rol{font-size:clamp(11.5px,1vw,14px)}
+  .stat{padding:6px 10px}
+  .palmares-fila{padding:5px 12px}
+  .etiqueta{margin-bottom:4px}
+  .juego-pregunta{font-size:clamp(15px,1.7vw,22px);margin-bottom:10px}
+  .grid,.recorrido,.opciones,.puntos{gap:7px}
+  .carta-nombre{font-size:clamp(16px,1.8vw,22px);margin:3px 0 6px}
+  .carta-dorsal{font-size:clamp(34px,4vw,52px)}
+  .var-escena{padding:10px 14px;margin-bottom:10px;font-size:clamp(13px,1.3vw,17px)}
+  .var-caja{padding:12px}
+  .ficha-jugador,.desc-opcion{padding:8px 12px}
+  .ficha-cuerpo,.ficha-lateral{padding:12px 14px}
+  .ficha-nombre{font-size:clamp(20px,2.8vw,38px);margin-bottom:7px}
+  .ficha-dorsal{font-size:clamp(32px,4.4vw,60px)}
+  .lectura-caja{padding:clamp(16px,3vh,32px) clamp(16px,3vw,40px)}
+  .conferencia-pregunta{font-size:clamp(19px,2.9vw,38px)}
+}
+
+</style>
+<style>
+/* css/broadcast.css */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   broadcast.css · componentes gráficos tipo transmisión deportiva
+   ===================================================================== */
+
+/* ---------- Rótulos y titulares ------------------------------------ */
+.rotulo{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 16px 6px 12px;
+  background:linear-gradient(100deg,var(--rojo),#8d0a1f);
+  clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);
+  font-family:var(--titular);
+  font-size:clamp(10px,1.05vw,14px);
+  letter-spacing:.14em;
+  margin-bottom:clamp(8px,1.4vh,14px);
+  animation:barrido .5s cubic-bezier(.2,.9,.3,1) both;
+}
+.rotulo.rotulo-oro{background:linear-gradient(100deg,var(--oro),#a9822f);color:var(--negro)}
+.rotulo.rotulo-verde{background:linear-gradient(100deg,var(--verde),#0a5b2c)}
+.rotulo.rotulo-piedra{background:linear-gradient(100deg,#6f675a,#3d382f)}
+@keyframes barrido{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+
+.titular{
+  font-size:clamp(28px,5.2vw,72px);
+  line-height:.92;
+  margin-bottom:clamp(6px,1.2vh,12px);
+  text-shadow:0 8px 30px rgba(0,0,0,.6);
+}
+.titular .acento{color:var(--oro)}
+.titular-medio{font-size:clamp(22px,3.4vw,44px)}
+.titular-chico{font-size:clamp(15px,1.9vw,25px);letter-spacing:.02em}
+
+.bajada{
+  font-size:clamp(14px,1.45vw,20px);
+  line-height:1.5;
+  color:var(--blanco-suave);
+  max-width:78ch;
+}
+.bajada strong{color:var(--blanco)}
+
+.linea-oro{
+  width:min(240px,32vw);height:3px;
+  background:linear-gradient(90deg,var(--oro),transparent);
+  margin:clamp(8px,1.4vh,16px) 0;
+}
+
+/* ---------- Paneles y grillas -------------------------------------- */
+.grid{display:grid;gap:clamp(10px,1.2vw,18px)}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.grid-lateral{grid-template-columns:minmax(280px,.85fr) 1.15fr;align-items:start}
+.grid-var{grid-template-columns:1fr 1fr 1.2fr;align-items:start}
+@media (max-width:1000px){.grid-lateral,.grid-var{grid-template-columns:1fr}}
+@media (max-width:1240px) and (min-width:1001px){.grid-var{grid-template-columns:1fr 1fr}}
+
+.panel{
+  position:relative;
+  padding:clamp(12px,1.5vw,20px) clamp(14px,1.7vw,22px);
+  background:var(--panel);
+  border:1px solid var(--borde);
+  border-radius:var(--radio);
+  backdrop-filter:blur(9px);
+  box-shadow:0 10px 34px rgba(0,0,0,.35);
+  animation:entraPanel .5s cubic-bezier(.2,.85,.3,1) both;
+}
+.panel::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  background:linear-gradient(180deg,var(--oro),transparent);
+  border-radius:3px;
+}
+.panel-titulo{
+  font-family:var(--titular);
+  font-size:clamp(11px,1.1vw,14px);
+  letter-spacing:.13em;color:var(--oro);
+  margin-bottom:8px;
+}
+.panel p{font-size:clamp(13px,1.15vw,16.5px);line-height:1.5;color:var(--blanco-suave)}
+.panel p+p{margin-top:8px}
+@keyframes entraPanel{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel:nth-child(2){animation-delay:.07s}
+.panel:nth-child(3){animation-delay:.14s}
+.panel:nth-child(4){animation-delay:.21s}
+.panel:nth-child(5){animation-delay:.28s}
+
+/* ---------- Etiquetas hecho / dato / interpretación ----------------- */
+.etiqueta{
+  display:inline-block;
+  padding:2px 8px;margin-bottom:7px;
+  font-family:var(--titular);
+  font-size:9.5px;letter-spacing:.14em;
+  border-radius:3px;
+}
+.etiqueta-hecho{background:rgba(25,192,99,.18);color:#5fe39a;border:1px solid rgba(25,192,99,.4)}
+.etiqueta-dato{background:rgba(217,178,90,.16);color:var(--oro-claro);border:1px solid rgba(217,178,90,.4)}
+.etiqueta-interpretacion{background:rgba(200,16,46,.18);color:#ff8095;border:1px solid rgba(200,16,46,.45)}
+
+/* ---------- Portada ------------------------------------------------ */
+.portada{text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,18px)}
+.portada-supra{
+  font-family:var(--titular);
+  font-size:clamp(10px,1.2vw,15px);
+  letter-spacing:.42em;color:var(--oro);
+  padding-left:.42em;
+}
+.portada-titulo{
+  font-size:clamp(54px,12.5vw,190px);
+  line-height:1;
+  padding-top:.08em;
+  letter-spacing:-.02em;
+  background:linear-gradient(180deg,#fff 20%,var(--oro-claro) 62%,#a9822f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 14px 40px rgba(0,0,0,.7));
+  animation:aparecerTitulo 1.1s cubic-bezier(.16,.9,.24,1) both;
+}
+@keyframes aparecerTitulo{
+  from{opacity:0;transform:translateY(30px) scale(.94);letter-spacing:.14em}
+  to{opacity:1;transform:none;letter-spacing:-.02em}
+}
+.portada-sub{
+  font-family:var(--titular);
+  font-size:clamp(13px,2.1vw,30px);
+  letter-spacing:.3em;padding-left:.3em;
+  color:var(--blanco);
+}
+.portada-pais{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:8px 20px;border:1px solid var(--borde-fuerte);border-radius:40px;
+  background:rgba(3,16,10,.6);
+  font-family:var(--titular);letter-spacing:.2em;
+  font-size:clamp(11px,1.3vw,16px);
+}
+.portada-pais .bandera{width:32px;height:21px}
+
+.btn-entrar{
+  margin-top:clamp(6px,1.6vh,18px);
+  padding:clamp(14px,1.9vh,20px) clamp(30px,4vw,60px);
+  font-family:var(--titular);
+  font-size:clamp(13px,1.5vw,20px);
+  letter-spacing:.2em;
+  color:var(--negro);
+  background:linear-gradient(135deg,var(--oro-claro),var(--oro) 45%,#a9822f);
+  border:none;border-radius:6px;cursor:pointer;
+  box-shadow:0 14px 44px rgba(217,178,90,.35);
+  transition:var(--transicion);
+  animation:latido 2.6s ease-in-out infinite;
+}
+.btn-entrar:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 60px rgba(217,178,90,.5)}
+@keyframes latido{0%,100%{box-shadow:0 14px 44px rgba(217,178,90,.3)}50%{box-shadow:0 14px 54px rgba(217,178,90,.55)}}
+
+.portada-pie{font-size:12px;color:var(--gris);letter-spacing:.12em;margin-top:6px}
+
+/* ---------- Ficha de selección / DT --------------------------------- */
+.ficha{
+  display:grid;grid-template-columns:auto 1fr;gap:0;
+  border:1px solid var(--borde);border-radius:var(--radio);
+  overflow:hidden;background:var(--panel);backdrop-filter:blur(9px);
+}
+.ficha-lateral{
+  width:clamp(120px,14vw,190px);
+  padding:clamp(14px,2vw,22px);
+  background:linear-gradient(160deg,rgba(14,122,60,.55),rgba(3,16,10,.9));
+  border-right:1px solid var(--borde);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
+}
+.ficha-dorsal{font-family:var(--titular);font-size:clamp(40px,6vw,86px);line-height:.8;color:var(--oro)}
+.ficha-cargo{font-family:var(--titular);font-size:10px;letter-spacing:.2em;color:var(--blanco-suave)}
+.ficha-cuerpo{padding:clamp(14px,1.8vw,24px)}
+.ficha-nombre{font-size:clamp(24px,3.6vw,52px);line-height:.95;margin-bottom:10px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--borde);border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+.stat{padding:9px 12px;background:rgba(4,17,10,.92)}
+.stat b{display:block;font-family:var(--titular);font-size:9.5px;letter-spacing:.14em;color:var(--gris);margin-bottom:3px}
+.stat span{font-size:clamp(12.5px,1.15vw,16px);color:var(--blanco)}
+
+/* ---------- Obras (tabla estilo palmarés) --------------------------- */
+.palmares{border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+.palmares-fila{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;
+  padding:8px 14px;
+  border-bottom:1px solid rgba(217,178,90,.14);
+  transition:background .3s;
+}
+.palmares-fila:last-child{border-bottom:none}
+.palmares-fila:hover{background:rgba(217,178,90,.08)}
+.palmares-anio{font-family:var(--titular);font-size:clamp(12px,1.2vw,16px);color:var(--oro);min-width:3.4em}
+.palmares-titulo{font-size:clamp(13px,1.15vw,16px)}
+.palmares-titulo i{display:block;font-style:normal;font-size:11.5px;color:var(--gris);margin-top:1px}
+.palmares-fila.destacada{background:rgba(217,178,90,.13);box-shadow:inset 3px 0 0 var(--oro)}
+
+/* ---------- Cartas de jugador --------------------------------------- */
+.carta{
+  position:relative;
+  padding:clamp(12px,1.4vw,18px);
+  background:linear-gradient(165deg,rgba(14,122,60,.28),rgba(3,15,9,.92) 55%);
+  border:1px solid var(--borde);
+  border-radius:12px;
+  overflow:hidden;
+  transition:var(--transicion);
+  animation:entraPanel .5s cubic-bezier(.2,.85,.3,1) both;
+}
+.carta::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);
+  transform:translateX(-100%);transition:transform .7s;
+}
+.carta:hover{transform:translateY(-4px);border-color:var(--borde-fuerte);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.carta:hover::after{transform:translateX(100%)}
+.carta-dorsal{
+  position:absolute;right:10px;top:4px;
+  font-family:var(--titular);font-size:clamp(40px,5vw,68px);
+  color:rgba(217,178,90,.14);line-height:1;
+}
+.carta-posicion{font-family:var(--titular);font-size:9.5px;letter-spacing:.16em;color:var(--oro)}
+.carta-nombre{font-size:clamp(18px,2.1vw,28px);margin:4px 0 8px;position:relative}
+.carta-rol{font-size:clamp(12.5px,1.05vw,15px);line-height:1.45;color:var(--blanco-suave);position:relative}
+.carta.chacmool{background:linear-gradient(165deg,rgba(111,103,90,.42),rgba(8,10,8,.95) 60%)}
+.carta.chacmool .carta-posicion{color:var(--piedra-clara)}
+
+/* ---------- Cancha táctica ------------------------------------------ */
+.cancha-wrap{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:clamp(12px,1.6vw,24px);align-items:center}
+@media (max-width:980px){.cancha-wrap{grid-template-columns:1fr}}
+.cancha{
+  width:100%;border-radius:12px;overflow:hidden;
+  border:1px solid var(--borde);
+  background:linear-gradient(170deg,#0d4726,#062012);
+  box-shadow:var(--sombra);
+}
+.cancha svg{display:block;width:100%;height:auto}
+.jugada-linea{
+  stroke-dasharray:200;stroke-dashoffset:200;
+  animation:trazarJugada 1.5s .35s cubic-bezier(.3,.8,.4,1) forwards;
+}
+@keyframes trazarJugada{to{stroke-dashoffset:0}}
+.jugada-punto{opacity:0;animation:aparecePunto .4s forwards}
+@keyframes aparecePunto{to{opacity:1}}
+.balon{animation:rodar 1.6s .5s cubic-bezier(.3,.7,.4,1) both}
+@keyframes rodar{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+
+/* ---------- Recorrido / línea de tiempo del símbolo ------------------ */
+.recorrido{display:grid;gap:8px}
+.recorrido-item{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  padding:10px 14px;
+  background:rgba(6,24,14,.6);
+  border:1px solid var(--borde);
+  border-left:3px solid var(--oro);
+  border-radius:8px;
+  animation:entraPanel .5s both;
+}
+.recorrido-item:nth-child(1){animation-delay:.05s}
+.recorrido-item:nth-child(2){animation-delay:.2s}
+.recorrido-item:nth-child(3){animation-delay:.35s}
+.recorrido-item:nth-child(4){animation-delay:.5s}
+.recorrido-etiqueta{font-family:var(--titular);font-size:clamp(10px,1vw,13px);letter-spacing:.1em;color:var(--oro);white-space:nowrap}
+.recorrido-item p{font-size:clamp(12.5px,1.1vw,16px);line-height:1.45;color:var(--blanco-suave)}
+
+/* ---------- Listas de puntos ---------------------------------------- */
+.puntos{display:grid;gap:9px;list-style:none;padding:0;margin:0}
+.puntos li{
+  display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+  padding:9px 13px;
+  background:rgba(6,24,14,.5);
+  border:1px solid rgba(217,178,90,.16);
+  border-radius:8px;
+  font-size:clamp(12.5px,1.1vw,16px);line-height:1.45;
+  color:var(--blanco-suave);
+  animation:entraPanel .45s both;
+}
+.puntos li:nth-child(2){animation-delay:.08s}
+.puntos li:nth-child(3){animation-delay:.16s}
+.puntos li:nth-child(4){animation-delay:.24s}
+.puntos li .marca{font-size:14px;line-height:1.2}
+.puntos li strong{color:var(--blanco)}
+
+/* ---------- Minijuegos: opciones ------------------------------------- */
+.juego{max-width:1100px;margin:0 auto}
+.juego-pregunta{
+  font-size:clamp(16px,2vw,28px);
+  line-height:1.25;
+  font-family:var(--titular);
+  margin-bottom:clamp(10px,1.6vh,18px);
+  text-transform:none;letter-spacing:0;
+}
+.opciones{display:grid;gap:10px}
+.opcion{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;
+  width:100%;text-align:left;
+  padding:clamp(11px,1.5vh,17px) clamp(13px,1.5vw,20px);
+  background:rgba(6,24,14,.66);
+  border:1px solid var(--borde);
+  border-radius:10px;cursor:pointer;
+  font-size:clamp(13px,1.2vw,17px);line-height:1.4;
+  color:var(--blanco-suave);
+  transition:var(--transicion);
+}
+.opcion:hover:not(:disabled){background:rgba(217,178,90,.14);border-color:var(--borde-fuerte);transform:translateX(4px)}
+.opcion .clave{
+  display:grid;place-items:center;
+  width:30px;height:30px;border-radius:6px;
+  background:rgba(217,178,90,.16);border:1px solid var(--borde);
+  font-family:var(--titular);font-size:13px;color:var(--oro);
+}
+.opcion.correcta{background:rgba(25,192,99,.2);border-color:rgba(25,192,99,.65);color:var(--blanco)}
+.opcion.correcta .clave{background:var(--verde-vivo);color:var(--negro);border-color:var(--verde-vivo)}
+.opcion.incorrecta{background:rgba(200,16,46,.16);border-color:rgba(200,16,46,.5)}
+.opcion.incorrecta .clave{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+.opcion.elegida{box-shadow:0 0 0 2px var(--oro)}
+.opcion:disabled{cursor:default}
+
+.resultado{
+  margin-top:14px;padding:14px 18px;
+  border-radius:10px;border:1px solid var(--borde);
+  background:rgba(4,16,9,.85);
+  animation:entraPanel .4s both;
+}
+.resultado-titulo{font-family:var(--titular);font-size:clamp(14px,1.7vw,22px);letter-spacing:.06em;margin-bottom:6px}
+.resultado.ok .resultado-titulo{color:var(--verde-vivo)}
+.resultado.mal .resultado-titulo{color:#ffcc4d}
+.resultado p{font-size:clamp(12.5px,1.1vw,16px);line-height:1.5;color:var(--blanco-suave)}
+.resultado p+p{margin-top:7px}
+
+/* ---------- Alineación (minijuego de emparejar) ---------------------- */
+.alineacion{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,26px)}
+@media (max-width:860px){.alineacion{grid-template-columns:1fr}}
+.columna-titulo{
+  font-family:var(--titular);font-size:11px;letter-spacing:.16em;
+  color:var(--oro);margin-bottom:8px;
+}
+.fichas-jugador{display:grid;gap:8px}
+.ficha-jugador{
+  display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;
+  padding:11px 14px;
+  background:rgba(6,24,14,.7);
+  border:1px solid var(--borde);border-radius:9px;
+  cursor:pointer;transition:var(--transicion);
+  font-family:var(--titular);font-size:clamp(12px,1.15vw,16px);letter-spacing:.04em;
+  text-align:left;
+}
+.ficha-jugador:hover:not(.resuelta){border-color:var(--borde-fuerte);transform:translateX(3px)}
+.ficha-jugador.activa{background:rgba(217,178,90,.2);border-color:var(--oro);box-shadow:0 0 0 2px rgba(217,178,90,.3)}
+.ficha-jugador.resuelta{background:rgba(25,192,99,.16);border-color:rgba(25,192,99,.5);cursor:default;opacity:.85}
+.ficha-jugador .num{
+  display:grid;place-items:center;width:28px;height:28px;border-radius:5px;
+  background:rgba(217,178,90,.18);color:var(--oro);font-size:12px;
+}
+.ficha-jugador.resuelta .num{background:var(--verde-vivo);color:var(--negro)}
+.desc-opcion{
+  padding:11px 14px;text-align:left;width:100%;
+  background:rgba(4,16,9,.6);
+  border:1px dashed rgba(217,178,90,.3);border-radius:9px;
+  cursor:pointer;transition:var(--transicion);
+  font-size:clamp(12.5px,1.05vw,15px);line-height:1.4;color:var(--blanco-suave);
+}
+.desc-opcion:hover:not(.resuelta){background:rgba(217,178,90,.12);border-style:solid}
+.desc-opcion.resuelta{background:rgba(25,192,99,.14);border:1px solid rgba(25,192,99,.45);cursor:default;color:var(--blanco)}
+.desc-opcion.error{animation:sacudir .4s}
+@keyframes sacudir{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.confirmado{
+  margin-top:14px;padding:12px 18px;text-align:center;
+  font-family:var(--titular);font-size:clamp(14px,1.8vw,24px);letter-spacing:.1em;
+  color:var(--verde-vivo);
+  border:1px solid rgba(25,192,99,.5);border-radius:10px;
+  background:rgba(25,192,99,.12);
+  animation:entraPanel .45s both;
+}
+
+/* ---------- VAR ------------------------------------------------------ */
+.var-caja{
+  border:1px solid rgba(217,178,90,.4);border-radius:12px;
+  background:rgba(3,14,8,.82);padding:clamp(14px,1.8vw,22px);
+}
+.var-escena{
+  font-size:clamp(14px,1.5vw,20px);line-height:1.5;
+  padding:14px 18px;margin-bottom:14px;
+  border-left:3px solid var(--oro);
+  background:rgba(111,103,90,.16);
+  border-radius:0 8px 8px 0;
+}
+.var-check{
+  display:flex;align-items:center;gap:14px;justify-content:center;
+  padding:clamp(18px,3vh,32px);
+  font-family:var(--titular);letter-spacing:.24em;
+  font-size:clamp(14px,1.8vw,24px);color:var(--oro);
+}
+.var-check .linea-var{
+  width:clamp(120px,20vw,260px);height:5px;border-radius:4px;
+  background:rgba(217,178,90,.18);overflow:hidden;position:relative;
+}
+.var-check .linea-var::after{
+  content:"";position:absolute;inset:0;width:40%;
+  background:linear-gradient(90deg,transparent,var(--oro),transparent);
+  animation:barrerVar 1s linear infinite;
+}
+@keyframes barrerVar{from{transform:translateX(-100%)}to{transform:translateX(280%)}}
+.var-check.parpadeo{animation:parpadeoVar .5s steps(2) infinite}
+@keyframes parpadeoVar{50%{opacity:.55}}
+
+/* ---------- Fragmento / lectura en voz alta -------------------------- */
+.lectura{
+  max-width:1000px;margin:0 auto;text-align:center;
+}
+.lectura-caja{
+  position:relative;
+  padding:clamp(22px,4vh,52px) clamp(20px,4vw,58px);
+  background:linear-gradient(180deg,rgba(8,10,8,.9),rgba(3,10,6,.96));
+  border:1px solid var(--borde-fuerte);
+  border-radius:16px;
+  box-shadow:0 30px 90px rgba(0,0,0,.7),inset 0 0 90px rgba(111,103,90,.12);
+}
+.lectura-caja::before,.lectura-caja::after{
+  content:"";position:absolute;width:34px;height:34px;
+  border:2px solid var(--oro);opacity:.55;
+}
+.lectura-caja::before{left:12px;top:12px;border-right:none;border-bottom:none}
+.lectura-caja::after{right:12px;bottom:12px;border-left:none;border-top:none}
+.lectura-texto{
+  font-size:clamp(17px,2.5vw,34px);
+  line-height:1.55;
+  font-style:italic;
+  color:var(--blanco);
+  text-wrap:balance;
+}
+.lectura-texto.pendiente{
+  font-style:normal;
+  font-family:var(--titular);
+  letter-spacing:.06em;
+  color:var(--oro);
+  font-size:clamp(15px,2vw,26px);
+  border:2px dashed rgba(217,178,90,.5);
+  border-radius:10px;
+  padding:clamp(16px,3vh,30px);
+}
+.lectura-meta{margin-top:14px;font-size:12.5px;color:var(--gris);letter-spacing:.06em}
+.lectura-acciones{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-sec{
+  padding:9px 18px;font-family:var(--titular);font-size:11px;letter-spacing:.12em;
+  background:rgba(255,255,255,.06);border:1px solid var(--borde);
+  border-radius:6px;cursor:pointer;transition:var(--transicion);
+}
+.btn-sec:hover{background:rgba(217,178,90,.18);border-color:var(--borde-fuerte)}
+.editor-fragmento{
+  width:100%;margin-top:14px;padding:14px;
+  min-height:130px;resize:vertical;
+  background:rgba(0,0,0,.5);color:var(--blanco);
+  border:1px solid var(--borde-fuerte);border-radius:10px;
+  font-family:var(--texto);font-size:15px;line-height:1.5;
+}
+
+/* ---------- Conferencia de prensa ------------------------------------ */
+.conferencia{text-align:center;max-width:1150px;margin:0 auto}
+.conferencia-micro{font-size:clamp(30px,5vw,56px);margin-bottom:10px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.conferencia-pregunta{
+  font-size:clamp(21px,3.5vw,50px);
+  line-height:1.18;
+  font-family:var(--titular);
+  text-transform:none;letter-spacing:-.01em;
+  text-wrap:balance;
+  margin:clamp(10px,2vh,22px) 0;
+  text-shadow:0 10px 40px rgba(0,0,0,.7);
+}
+.conferencia-apoyos{display:grid;gap:8px;max-width:820px;margin:clamp(12px,2vh,24px) auto 0}
+.conferencia-apoyos[hidden]{display:none}
+.conferencia-apoyos li{
+  list-style:none;padding:10px 16px;
+  background:rgba(6,24,14,.6);border:1px solid var(--borde);border-radius:8px;
+  font-size:clamp(12.5px,1.15vw,16px);color:var(--blanco-suave);
+}
+
+/* ---------- Pantalla final ------------------------------------------- */
+.final{text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,20px)}
+.final-marcador{
+  display:flex;align-items:center;gap:clamp(14px,3vw,42px);
+  padding:clamp(14px,2.4vh,26px) clamp(20px,4vw,56px);
+  border:1px solid var(--borde-fuerte);border-radius:14px;
+  background:rgba(3,14,8,.8);box-shadow:var(--sombra);
+}
+.final-equipo{font-family:var(--titular);font-size:clamp(14px,2vw,26px);letter-spacing:.1em}
+.final-equipo small{display:block;font-size:10px;letter-spacing:.2em;color:var(--gris);margin-top:5px}
+.final-goles{font-family:var(--titular);font-size:clamp(38px,7vw,92px);line-height:1;color:var(--oro)}
+.final-frase{
+  font-size:clamp(15px,2.1vw,30px);font-style:italic;color:var(--blanco-suave);
+  max-width:24ch;line-height:1.35;text-wrap:balance;
+}
+
+/* ---------- Veredicto (cierre) --------------------------------------- */
+.veredicto{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:10px 22px;border-radius:8px;
+  background:linear-gradient(135deg,var(--verde),#0a5b2c);
+  font-family:var(--titular);font-size:clamp(15px,2vw,26px);letter-spacing:.08em;
+  box-shadow:0 12px 36px rgba(14,122,60,.4);
+}
+
+/* ---------- Aviso de contenido pendiente ------------------------------ */
+.aviso{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:10px 14px;margin-top:12px;
+  background:rgba(217,178,90,.1);
+  border:1px dashed rgba(217,178,90,.45);
+  border-radius:8px;
+  font-size:12.5px;line-height:1.45;color:var(--oro-claro);
+}
+
+</style>
+<style>
+/* css/efectos.css */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   efectos.css · atmósfera del estadio y toma de control de Chac Mool
+   La variable --i (0 → 1) la controla js/efectos.js y mide cuánto
+   ha avanzado Chac Mool sobre la transmisión.
+   ===================================================================== */
+
+body{--i:0}
+
+.capas{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.capa{position:absolute;inset:0}
+
+/* ---------- Estadio: césped, tribuna, noche -------------------------- */
+.capa-estadio{
+  background:
+    radial-gradient(120% 80% at 50% 118%,rgba(25,192,99,.30),transparent 62%),
+    radial-gradient(90% 60% at 50% -20%,rgba(14,122,60,.28),transparent 70%),
+    linear-gradient(180deg,#03100a 0%,#04170d 40%,#062012 70%,#0a3a1e 100%);
+  /* el verde del estadio se va apagando hacia la piedra */
+  filter:saturate(calc(1 - var(--i) * .6)) brightness(calc(1 - var(--i) * .3));
+  transition:filter 1.4s ease;
+}
+.capa-estadio::before{
+  /* franjas del césped */
+  content:"";position:absolute;left:-30%;right:-30%;bottom:0;height:46%;
+  background:repeating-linear-gradient(90deg,
+    rgba(255,255,255,.045) 0 6%,transparent 6% 12%);
+  transform:perspective(600px) rotateX(72deg);
+  transform-origin:bottom center;
+  opacity:calc(.85 - var(--i) * .55);
+  transition:opacity 1.2s ease;
+}
+.capa-estadio::after{
+  /* línea de fondo + círculo central insinuado */
+  content:"";position:absolute;left:50%;bottom:-14%;
+  width:min(70vw,900px);aspect-ratio:1;transform:translateX(-50%) perspective(600px) rotateX(74deg);
+  border:2px solid rgba(255,255,255,.09);border-radius:50%;
+  opacity:calc(.7 - var(--i) * .5);
+  transition:opacity 1.2s ease;
+}
+
+/* ---------- Focos del estadio ---------------------------------------- */
+.capa-focos{
+  background:
+    radial-gradient(closest-side at 12% -8%,rgba(255,255,240,.20),transparent 70%),
+    radial-gradient(closest-side at 88% -8%,rgba(255,255,240,.18),transparent 70%),
+    radial-gradient(closest-side at 50% -14%,rgba(255,255,240,.12),transparent 72%);
+  opacity:calc(1 - var(--i) * .55);
+  transition:opacity 1.2s ease;
+}
+body.inquietante .capa-focos{animation:falloLuz 7s infinite}
+@keyframes falloLuz{
+  0%,88%,100%{opacity:calc(1 - var(--i) * .55)}
+  89%{opacity:calc(.25 - var(--i) * .2)}
+  90.5%{opacity:calc(.9 - var(--i) * .5)}
+  91.5%{opacity:calc(.15 - var(--i) * .1)}
+  93%{opacity:calc(1 - var(--i) * .55)}
+}
+
+/* ---------- Textura de piedra prehispánica --------------------------- */
+.capa-piedra{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23r)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+  opacity:calc(var(--i) * .55);
+  transition:opacity 1.4s ease;
+}
+.capa-piedra::after{
+  /* grietas que se abren en la transmisión */
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(112deg,transparent 39.6%,rgba(0,0,0,.55) 39.8%,transparent 40.3%),
+    linear-gradient(-74deg,transparent 71.6%,rgba(0,0,0,.45) 71.8%,transparent 72.2%),
+    linear-gradient(96deg,transparent 18.6%,rgba(0,0,0,.35) 18.75%,transparent 19.1%);
+  opacity:calc(var(--i) * var(--i) * .9);
+  transition:opacity 1.4s ease;
+}
+
+/* ---------- Agua que sube -------------------------------------------- */
+.capa-agua{
+  top:auto;bottom:0;
+  height:calc(var(--i) * 26vh);
+  background:linear-gradient(180deg,rgba(10,60,80,.02),rgba(8,44,58,.45) 55%,rgba(4,26,36,.72));
+  transition:height 1.4s cubic-bezier(.4,.1,.2,1);
+  backdrop-filter:blur(1.5px);
+}
+.agua-superficie{
+  position:absolute;left:-50%;right:-50%;top:0;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(150,220,240,.5),transparent);
+  animation:oleaje 5s ease-in-out infinite;
+  opacity:calc(var(--i) * .9);
+}
+@keyframes oleaje{
+  0%,100%{transform:translateX(-4%) scaleY(1)}
+  50%{transform:translateX(4%) scaleY(2.2)}
+}
+
+/* ---------- Viñeta y ruido de transmisión ---------------------------- */
+.capa-vineta{
+  background:radial-gradient(120% 100% at 50% 45%,transparent 38%,rgba(0,0,0,.5) 78%,rgba(0,0,0,.85) 100%);
+  opacity:calc(.55 + var(--i) * .45);
+  transition:opacity 1.2s ease;
+}
+.capa-scan{
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);
+  opacity:calc(.25 + var(--i) * .35);
+  mix-blend-mode:overlay;
+}
+
+/* La interfaz se vuelve pétrea y húmeda al final */
+body[data-intensidad="alta"] .panel,
+body[data-intensidad="alta"] .carta{
+  border-color:rgba(160,150,130,.35);
+  background-image:linear-gradient(180deg,rgba(111,103,90,.16),transparent 60%);
+}
+body[data-intensidad="alta"] .hud,
+body[data-intensidad="alta"] .barra{
+  border-color:rgba(160,150,130,.3);
+}
+
+/* ---------- Transición de televisión (wipe) --------------------------- */
+.wipe{
+  position:fixed;inset:0;z-index:90;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(217,178,90,.9) 42%,rgba(200,16,46,.9) 50%,rgba(3,16,10,.98) 58%,transparent 100%);
+  transform:translateX(-115%);
+  opacity:0;
+}
+.wipe.corriendo{animation:pasarWipe .62s cubic-bezier(.5,0,.2,1)}
+@keyframes pasarWipe{
+  0%{transform:translateX(-115%);opacity:1}
+  100%{transform:translateX(115%);opacity:1}
+}
+
+/* ---------- Anuncios grandes: GOL, VAR, TARJETA ----------------------- */
+.anuncio{
+  position:fixed;inset:0;z-index:80;
+  display:none;place-items:center;
+  pointer-events:none;
+}
+.anuncio.visible{display:grid}
+.anuncio-caja{
+  padding:clamp(18px,3vh,34px) clamp(28px,6vw,90px);
+  text-align:center;
+  border-radius:14px;
+  background:rgba(3,14,8,.9);
+  border:2px solid var(--oro);
+  box-shadow:0 30px 90px rgba(0,0,0,.75);
+  animation:golpe .5s cubic-bezier(.2,1.5,.4,1) both;
+}
+.anuncio-caja h2{
+  font-size:clamp(34px,7vw,104px);
+  /* line-height y padding generosos: con background-clip:text, todo lo que
+     sobresalga de la caja (las tildes de MÉXICO) se recorta y desaparece. */
+  line-height:1.05;
+  padding-top:.06em;
+  background:linear-gradient(180deg,#fff,var(--oro-claro) 55%,#a9822f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.anuncio-caja p{
+  margin-top:8px;
+  font-family:var(--titular);
+  font-size:clamp(11px,1.4vw,18px);
+  letter-spacing:.2em;color:var(--blanco-suave);
+}
+.anuncio-caja.amarilla{border-color:#ffcc4d}
+.anuncio-caja.amarilla h2{background:linear-gradient(180deg,#fff2c2,#ffcc4d 55%,#c99a1a);-webkit-background-clip:text;background-clip:text}
+.anuncio-caja.piedra{border-color:var(--piedra-clara)}
+.anuncio-caja.piedra h2{background:linear-gradient(180deg,#e6e0d4,#a9a091 55%,#5c554a);-webkit-background-clip:text;background-clip:text}
+@keyframes golpe{
+  0%{opacity:0;transform:scale(1.7) rotate(-3deg)}
+  60%{opacity:1;transform:scale(.97) rotate(.4deg)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- Accesibilidad: menos movimiento --------------------------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.15s !important}
+}
+
+</style>
+
+
+<!-- ===== CAPAS AMBIENTALES (estadio → piedra y agua) ===== -->
+<div class="capas" aria-hidden="true">
+  <div class="capa capa-estadio"></div>
+  <div class="capa capa-focos"></div>
+  <div class="capa capa-piedra"></div>
+  <canvas class="capa capa-lluvia" id="lluvia"></canvas>
+  <div class="capa capa-agua"><div class="agua-superficie"></div></div>
+  <div class="capa capa-vineta"></div>
+  <div class="capa capa-scan"></div>
+</div>
+
+<!-- ===== HUD SUPERIOR: MARCADOR ===== -->
+<header class="hud" id="hud">
+  <div class="marcador" id="marcador">
+    <span class="marcador-torneo">MUNDIAL LITERARIO</span>
+    <div class="marcador-cuerpo">
+      <span class="equipo equipo-local">
+        <span class="bandera" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="equipo-nombre">MÉXICO</span>
+      </span>
+      <span class="tanteo"><b id="golesLocal">0</b><em>–</em><b id="golesVisita">0</b></span>
+      <span class="equipo equipo-visita">
+        <span class="equipo-nombre">LECTURA SUPERFICIAL</span>
+      </span>
+    </div>
+    <span class="marcador-reloj"><b id="reloj">00</b><i>'</i></span>
+  </div>
+
+  <div class="hud-acciones">
+    <button class="btn-icono" id="btnSonido" title="Sonido (M)" aria-label="Activar o desactivar sonido">🔇</button>
+    <button class="btn-icono" id="btnPresentador" title="Modo presentador (P)" aria-label="Modo presentador">🎧</button>
+    <button class="btn-icono" id="btnPantalla" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+    <button class="btn-icono" id="btnReiniciar" title="Reiniciar experiencia (R)" aria-label="Reiniciar">⟲</button>
+  </div>
+</header>
+
+<!-- ===== ESCENA ===== -->
+<main class="escenario" id="escenario" tabindex="-1">
+  <section class="escena" id="escena"></section>
+</main>
+
+<!-- ===== BARRA INFERIOR: NAVEGACIÓN ===== -->
+<footer class="barra" id="barra">
+  <button class="btn-nav" id="btnAtras" aria-label="Sección anterior">‹ ATRÁS</button>
+  <div class="progreso" id="progreso" role="progressbar" aria-label="Avance de la exposición"></div>
+  <div class="barra-info">
+    <span id="faseActual">PREVIA</span>
+    <span class="barra-contador" id="contador">1 / 16</span>
+  </div>
+  <button class="btn-nav btn-nav-primario" id="btnSiguiente" aria-label="Siguiente sección">CONTINUAR ›</button>
+</footer>
+
+<!-- ===== MODO PRESENTADOR ===== -->
+<aside class="presentador" id="presentador" hidden>
+  <header>
+    <span class="presentador-tag">MODO PRESENTADOR</span>
+    <button class="presentador-cerrar" id="cerrarPresentador" aria-label="Cerrar modo presentador">✕</button>
+  </header>
+  <p class="presentador-linea"><b>AHORA:</b> <span id="pActual">—</span></p>
+  <p class="presentador-linea"><b>SIGUE:</b> <span id="pSiguiente">—</span></p>
+  <p class="presentador-nota" id="pNota">—</p>
+  <p class="presentador-teclas">← → avanzar · ESPACIO seguir · P notas · M sonido · F pantalla · R reiniciar</p>
+</aside>
+
+<!-- ===== CAPA DE ANUNCIOS (GOL, VAR, TRANSICIONES) ===== -->
+<div class="anuncio" id="anuncio" aria-live="polite"></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<script>
+/* js/contenido.js */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   contenido.js  ·  TODO EL TEXTO ACADÉMICO DE LA EXPOSICIÓN VIVE AQUÍ.
+   ---------------------------------------------------------------------
+   Si quieren cambiar un dato, un análisis o una cita, edítenlo en este
+   archivo. No hace falta tocar el resto del código.
+
+   CONVENCIÓN IMPORTANTE PARA LA PAUTA:
+     tipo: "hecho"          -> ocurre literalmente en el cuento
+     tipo: "dato"           -> dato verificable externo (autor, historia, arqueología)
+     tipo: "interpretacion" -> lectura propia del grupo (se marca en pantalla)
+
+   CITAS TEXTUALES:
+     Este proyecto se construyó SIN el archivo del cuento a la vista, así
+     que NO hay ninguna cita textual inventada. Los fragmentos para leer
+     en voz alta están como espacios en blanco marcados con
+     pendiente: true. Peguen ahí el texto exacto de su edición
+     (o úsen el botón "Pegar fragmento" dentro de la presentación).
+   ===================================================================== */
+
+const CONTENIDO = {
+
+  /* ------------------------------------------------------------------
+     1. LA SELECCIÓN — PAÍS Y CONTEXTO
+     ------------------------------------------------------------------ */
+  seleccion: {
+    pais: "MÉXICO",
+    grupo: "GRUPO A — LITERATURA HISPANOAMERICANA DEL SIGLO XX",
+    lema: "El pasado nunca se fue del estadio.",
+    fichaTecnica: [
+      { rotulo: "Selección",      valor: "México" },
+      { rotulo: "Confederación",  valor: "Literatura hispanoamericana" },
+      { rotulo: "Director técnico", valor: "Carlos Fuentes (1928–2012)" },
+      { rotulo: "Figura",         valor: "«Chac Mool» (1954)" },
+      { rotulo: "Debut del cuento", valor: "Libro Los días enmascarados" },
+      { rotulo: "Estilo de juego", valor: "Realismo que se quiebra hacia lo fantástico" }
+    ],
+    contexto: [
+      {
+        tipo: "dato",
+        titulo: "México a mediados del siglo XX",
+        texto: "México sale de la Revolución (1910–1920) y entra en décadas de modernización, crecimiento urbano y un Estado fuerte que gobierna casi sin oposición. La capital se llena de oficinas, empleados públicos y clase media."
+      },
+      {
+        tipo: "dato",
+        titulo: "Una identidad en discusión",
+        texto: "En esos años el país discute qué significa ser mexicano: el Estado exalta el pasado indígena en museos, murales y monumentos, mientras la vida diaria avanza hacia lo moderno, lo urbano y lo estadounidense."
+      },
+      {
+        tipo: "dato",
+        titulo: "El pasado convertido en objeto",
+        texto: "El arte prehispánico pasa a ser patrimonio nacional, pero también mercancía: piezas y réplicas se venden en mercados como La Lagunilla y decoran casas particulares."
+      },
+      {
+        tipo: "interpretacion",
+        titulo: "Por qué esto importa para el cuento",
+        texto: "«Chac Mool» se escribe justo en esa tensión: un país que colecciona su pasado sin creer en él. El cuento pone esa contradicción dentro de una casa."
+      }
+    ]
+  },
+
+  /* ------------------------------------------------------------------
+     2. EL DT — CARLOS FUENTES
+     ------------------------------------------------------------------ */
+  dt: {
+    nombre: "CARLOS FUENTES",
+    cargo: "DIRECTOR TÉCNICO",
+    dorsal: "28",
+    stats: [
+      { rotulo: "Nacionalidad", valor: "Mexicano" },
+      { rotulo: "Nace", valor: "1928, Ciudad de Panamá" },
+      { rotulo: "Muere", valor: "2012, Ciudad de México" },
+      { rotulo: "Generación", valor: "Boom latinoamericano" },
+      { rotulo: "Registro", valor: "Novela · cuento · ensayo" },
+      { rotulo: "Debut", valor: "Los días enmascarados (1954)" }
+    ],
+    bio: [
+      {
+        tipo: "dato",
+        texto: "Hijo de un diplomático mexicano, creció entre varios países y después fue él mismo diplomático y embajador. Su literatura nace de esa doble mirada: adentro y afuera de México."
+      },
+      {
+        tipo: "dato",
+        texto: "Es una de las figuras centrales del boom latinoamericano, junto a García Márquez, Vargas Llosa y Cortázar."
+      },
+      {
+        tipo: "dato",
+        texto: "Recibió, entre otros, el Premio Rómulo Gallegos (1977), el Premio Cervantes (1987) y el Premio Príncipe de Asturias de las Letras (1994)."
+      }
+    ],
+    obras: [
+      { titulo: "Los días enmascarados", anio: "1954", nota: "Cuentos. Aquí aparece «Chac Mool»." },
+      { titulo: "La región más transparente", anio: "1958", nota: "Novela sobre la Ciudad de México." },
+      { titulo: "Aura", anio: "1962", nota: "Novela corta fantástica." },
+      { titulo: "La muerte de Artemio Cruz", anio: "1962", nota: "La Revolución vista desde su fracaso." },
+      { titulo: "Terra Nostra", anio: "1975", nota: "Gran novela histórica." },
+      { titulo: "Gringo viejo", anio: "1985", nota: "México y Estados Unidos frente a frente." }
+    ],
+    rasgos: [
+      { tipo: "dato", texto: "Obsesión con la historia de México: el pasado no es decorado, es un personaje activo." },
+      { tipo: "dato", texto: "Mezcla lo cotidiano con lo fantástico sin avisar al lector." },
+      { tipo: "dato", texto: "Trabaja con narradores múltiples, diarios, cartas y saltos de voz." },
+      { tipo: "dato", texto: "Critica a la clase media y a la burocracia surgidas después de la Revolución." }
+    ]
+  },
+
+  /* ------------------------------------------------------------------
+     3. LA FIGURA — EL CUENTO
+     ------------------------------------------------------------------ */
+  figura: {
+    titulo: "CHAC MOOL",
+    subtitulo: "Cuento · publicado en Los días enmascarados (1954)",
+    sintesis: {
+      tipo: "hecho",
+      texto: "Filiberto, un empleado de oficina aficionado al arte indígena, compra una réplica de tamaño natural de un Chac Mool y la instala en el sótano de su casa. Una cañería rota inunda el sótano y, según su diario, la estatua empieza a ablandarse, cobra vida y va tomando el control de la casa. Filiberto pierde su trabajo, huye a Acapulco y muere ahogado. Un compañero de oficina traslada el cuerpo de vuelta a la casa y ahí ocurre el final del cuento."
+    },
+    datoArqueologico: {
+      tipo: "dato",
+      titulo: "¿Qué es un chac mool en la realidad?",
+      texto: "Es un tipo de escultura prehispánica: una figura masculina reclinada, con la cabeza girada y un recipiente sobre el vientre, donde se depositaban ofrendas. Aparece en sitios toltecas y mayas como Tula y Chichén Itzá, y se la asocia al culto del agua y la lluvia. El nombre «Chac Mool» no es antiguo: se lo puso en el siglo XIX el explorador Augustus Le Plongeon."
+    },
+    porQueImporta: {
+      tipo: "interpretacion",
+      texto: "Fuentes toma una pieza de museo y la mete a una casa de clase media. Todo el cuento sale de ahí: qué pasa cuando el pasado deja de ser adorno."
+    }
+  },
+
+  /* ------------------------------------------------------------------
+     4. LA ALINEACIÓN — PERSONAJES
+     ------------------------------------------------------------------ */
+  personajes: [
+    {
+      id: "filiberto",
+      nombre: "FILIBERTO",
+      dorsal: "10",
+      posicion: "Protagonista",
+      rol: "Empleado de oficina y coleccionista de arte indígena. Compra el Chac Mool y escribe el diario donde se cuenta todo lo extraño. Muere ahogado en Acapulco.",
+      descripcionJuego: "Empleado de oficina y coleccionista. Su diario es la fuente de casi todo el relato."
+    },
+    {
+      id: "chacmool",
+      nombre: "CHAC MOOL",
+      dorsal: "9",
+      posicion: "Antagonista / figura",
+      rol: "Réplica de piedra de la figura prehispánica asociada a la lluvia. Según el diario, se ablanda con el agua, cobra vida y va desplazando a Filiberto dentro de su propia casa.",
+      descripcionJuego: "Estatua comprada como adorno que, según el diario, cobra vida y toma el control de la casa."
+    },
+    {
+      id: "narrador",
+      nombre: "EL COMPAÑERO",
+      dorsal: "1",
+      posicion: "Narrador que enmarca",
+      rol: "Compañero de oficina de Filiberto. Recibe la noticia de su muerte, recupera el cuerpo y el cuaderno, lo lee durante el viaje de regreso y cierra el cuento con lo que ve al llegar a la casa.",
+      descripcionJuego: "Recupera el cuerpo y el cuaderno de Filiberto, lo lee y cierra el relato."
+    },
+    {
+      id: "pepe",
+      nombre: "PEPE",
+      dorsal: "8",
+      posicion: "Personaje secundario",
+      rol: "Amigo de Filiberto que aparece dentro del diario. Con él se discuten ideas sobre religión, sacrificio y mentalidad mexicana, tema que después se vuelve clave en el cuento.",
+      descripcionJuego: "Amigo de Filiberto; con él se discuten ideas sobre religión y mentalidad mexicana."
+    }
+  ],
+
+  /* ------------------------------------------------------------------
+     5. COMIENZA EL PARTIDO — CONFLICTO, NARRADOR, AMBIENTE
+     ------------------------------------------------------------------ */
+  partido: {
+    conflicto: {
+      tipo: "hecho",
+      titulo: "CONFLICTO CENTRAL",
+      texto: "Un hombre compra el pasado como objeto de decoración y el objeto se niega a comportarse como objeto. La casa se convierte en una disputa de poder: quién manda, quién sirve, quién ocupa el sótano."
+    },
+    narrador: {
+      tipo: "hecho",
+      titulo: "TIPO DE NARRADOR",
+      texto: "Hay dos voces. Un narrador protagonista externo al hecho fantástico —el compañero de oficina— que abre y cierra el cuento en primera persona. Dentro de él va el diario de Filiberto, también en primera persona. Todo lo sobrenatural se cuenta desde el diario.",
+      extra: {
+        tipo: "interpretacion",
+        texto: "Esa estructura es una defensa: lo increíble siempre llega filtrado por un cuaderno escrito por un hombre que estaba perdiendo el control."
+      }
+    },
+    ambiente: {
+      tipo: "hecho",
+      titulo: "AMBIENTE",
+      texto: "Ciudad de México a mediados del siglo XX: oficina, tranvía, vida de clase media. El espacio decisivo es la casa y, dentro de ella, el sótano inundado. Al final aparece Acapulco, el mar y la Semana Santa.",
+      extra: {
+        tipo: "interpretacion",
+        texto: "El ambiente baja: de la oficina a la casa, de la casa al sótano. Mientras más baja el escenario, más manda Chac Mool."
+      }
+    }
+  },
+
+  /* ------------------------------------------------------------------
+     6. ANÁLISIS LITERARIO (el corazón de la pauta)
+     ------------------------------------------------------------------ */
+  analisis: {
+
+    tema: {
+      minuto: 12,
+      rotulo: "MINUTO 12 — PRIMER ATAQUE",
+      titulo: "TEMA PRINCIPAL",
+      enunciado: "El regreso del pasado prehispánico a un México moderno que creía haberlo dejado en la vitrina.",
+      puntos: [
+        { tipo: "hecho", texto: "Filiberto colecciona piezas indígenas por gusto estético, no por creencia." },
+        { tipo: "hecho", texto: "La figura del dios entra a la casa como mercancía: comprada, transportada, instalada." },
+        { tipo: "hecho", texto: "Cuando el agua llega al sótano, esa mercancía empieza a comportarse como dios." },
+        { tipo: "interpretacion", texto: "El tema no es «una estatua embrujada»: es qué pasa cuando una cultura trata su origen como decoración." }
+      ]
+    },
+
+    problematica: {
+      minuto: 58,
+      rotulo: "MINUTO 58 — CONTRAATAQUE",
+      titulo: "PROBLEMÁTICA",
+      enunciado: "Apropiarse del pasado sin comprenderlo: coleccionar un dios y pretender seguir siendo el dueño de la casa.",
+      puntos: [
+        { tipo: "hecho", texto: "Filiberto elige la pieza como objeto de valor y prestigio, y la guarda abajo, fuera de la vista." },
+        { tipo: "hecho", texto: "A medida que Chac Mool se impone, Filiberto pierde su rutina, su trabajo y finalmente su casa." },
+        { tipo: "hecho", texto: "Los papeles se invierten: el dueño empieza a servir a lo que compró." },
+        { tipo: "interpretacion", texto: "La problemática es cultural, no doméstica: el cuento pregunta si un país puede exhibir su pasado en museos y al mismo tiempo negarse a convivir con él." }
+      ]
+    },
+
+    simbolo: {
+      minuto: 63,
+      rotulo: "MINUTO 63 — EL PASADO ENTRA A LA CANCHA",
+      titulo: "SÍMBOLO CENTRAL: EL AGUA",
+      enunciado: "El agua es el hilo que conecta todo el cuento: entra como falla doméstica, despierta a la piedra y termina matando a Filiberto.",
+      recorrido: [
+        { etiqueta: "1. La filtración", tipo: "hecho", texto: "Una cañería rota inunda el sótano donde está la estatua." },
+        { etiqueta: "2. El despertar",  tipo: "hecho", texto: "Con la humedad, la piedra se ablanda y la figura empieza a moverse." },
+        { etiqueta: "3. La exigencia",  tipo: "hecho", texto: "Chac Mool necesita agua y la casa se organiza alrededor de esa necesidad." },
+        { etiqueta: "4. El mar",        tipo: "hecho", texto: "Filiberto muere ahogado en Acapulco, en el elemento del dios de la lluvia." }
+      ],
+      lectura: {
+        tipo: "interpretacion",
+        texto: "El agua es la vía de entrada de lo sagrado a lo cotidiano. Y es exacta como símbolo porque entra por donde nadie la vigila: no por un ritual, sino por una cañería mal mantenida. El pasado no vuelve con truenos, vuelve por una falla de la casa."
+      },
+      recursoNarrativo: {
+        tipo: "interpretacion",
+        titulo: "RECURSO NARRATIVO: EL DIARIO",
+        texto: "Además del símbolo, el cuento usa un recurso clave: el diario dentro del relato. Permite que la transformación se cuente día a día, con la letra cada vez más descompuesta, y deja siempre abierta la duda de si Filiberto enloqueció."
+      }
+    },
+
+    interpretacion: {
+      minuto: 78,
+      rotulo: "MINUTO 78 — JUGADA CLAVE",
+      titulo: "NUESTRA INTERPRETACIÓN",
+      tesis: "Chac Mool no se vuelve humano: se vuelve Filiberto. Lo que el cuento narra no es la resurrección de un dios, sino su degradación al contacto con la vida moderna.",
+      desarrollo: [
+        {
+          tipo: "interpretacion",
+          titulo: "1. La idea",
+          texto: "El terror del cuento no está en que la piedra despierte. Está en lo que la piedra se convierte cuando despierta: no en un dios temible, sino en un señor decadente que vive de rutinas prestadas."
+        },
+        {
+          tipo: "hecho",
+          titulo: "2. Dónde se ve en el cuento",
+          texto: "Chac Mool se apropia de la bata de casa de Filiberto, de sus lociones, de sus horarios y de su espacio. Su piel se ve envejecida y su aspecto se vuelve grotesco: el dios adopta las costumbres del hombre que lo compró."
+        },
+        {
+          tipo: "hecho",
+          titulo: "3. El intercambio final",
+          texto: "En la última escena, quien abre la puerta de la casa es una figura de aspecto indígena vestida con bata, que da la orden de bajar el cuerpo de Filiberto al sótano. El sótano era el lugar de la estatua."
+        },
+        {
+          tipo: "interpretacion",
+          titulo: "4. Por eso decimos",
+          texto: "El cuento termina con un cambio de lugares perfecto: el objeto pasó a ser dueño y el dueño pasó a ser objeto guardado. La modernidad no derrota al pasado ni el pasado a la modernidad: se contaminan mutuamente y los dos salen peor."
+        }
+      ],
+      contraste: {
+        tipo: "interpretacion",
+        texto: "Por eso no nos convence leerlo solo como locura de Filiberto: si todo fuera delirio del diario, la escena final —narrada por el compañero, que nunca leyó nada raro con sus propios ojos hasta ese momento— no tendría por qué existir."
+      }
+    }
+  },
+
+  /* ------------------------------------------------------------------
+     7. LA JUGADA CLAVE — FRAGMENTOS PARA LEER EN VOZ ALTA
+     ------------------------------------------------------------------
+     ¡ATENCIÓN! No hay citas inventadas. Peguen el texto exacto de su
+     edición en "texto" y cambien pendiente a false.
+     También pueden pegarlo desde la presentación con el botón
+     "PEGAR FRAGMENTO" (se guarda en este navegador).
+     ------------------------------------------------------------------ */
+  fragmentos: [
+    {
+      id: "final",
+      pendiente: true,
+      texto: "[INSERTAR AQUÍ FRAGMENTO EXACTO DEL CUENTO]",
+      ubicacion: "Últimas líneas del cuento: el compañero llega con el cuerpo y le abre la puerta la figura en bata de casa.",
+      duracion: "≈ 30 segundos de lectura",
+      porQue: "Porque en esas líneas el cuento cambia de dueño. Hasta ahí todo lo sobrenatural venía del diario de Filiberto; aquí lo ve el narrador que había mantenido la lectura racional. Es el momento exacto en que el intercambio de lugares se vuelve un hecho del relato."
+    },
+    {
+      id: "agua",
+      pendiente: true,
+      texto: "[INSERTAR AQUÍ FRAGMENTO EXACTO DEL CUENTO]",
+      ubicacion: "Entrada del diario donde Filiberto anota la cañería rota / la humedad del sótano y los primeros cambios de la estatua.",
+      duracion: "≈ 20 segundos de lectura",
+      porQue: "Fragmento de reserva: sirve para mostrar el símbolo del agua funcionando en el texto mismo."
+    }
+  ],
+
+  /* ------------------------------------------------------------------
+     8. FINAL DEL PARTIDO — RECOMENDACIÓN
+     ------------------------------------------------------------------ */
+  cierre: {
+    veredicto: "SÍ, LO RECOMENDAMOS",
+    argumentos: [
+      {
+        tipo: "interpretacion",
+        titulo: "Porque se puede ver el mecanismo funcionando",
+        texto: "En pocas páginas uno alcanza a ver cómo un relato realista se quiebra hacia lo fantástico sin trucos: basta una cañería rota y un diario."
+      },
+      {
+        tipo: "interpretacion",
+        titulo: "Porque discute una identidad, no un fantasma",
+        texto: "Detrás del susto hay una pregunta seria sobre qué hace un país con su pasado indígena cuando lo convierte en adorno."
+      },
+      {
+        tipo: "interpretacion",
+        titulo: "Porque la ambigüedad no se resuelve",
+        texto: "El cuento nunca dice si Filiberto enloqueció. Esa duda es lo que lo mantiene vivo después de leerlo, y es justo lo que lo hace discutible en clase."
+      },
+      {
+        tipo: "interpretacion",
+        titulo: "Advertencia honesta",
+        texto: "Si alguien busca una explicación final y ordenada, va a quedar incómodo. El cuento se cierra sin explicar, y esa incomodidad es deliberada."
+      }
+    ],
+    frase: "El pasado no volvió: nunca se había ido del sótano."
+  },
+
+  /* ------------------------------------------------------------------
+     9. CONFERENCIA DE PRENSA
+     ------------------------------------------------------------------ */
+  conferencia: {
+    pregunta: "Si al final Chac Mool termina convertido en un hombre decadente y Filiberto termina convertido en un cuerpo que se guarda en el sótano, ¿quién fue realmente derrotado en este cuento?",
+    apoyos: [
+      "¿Es Chac Mool el monstruo, o lo es la casa que lo obligó a volverse humano?",
+      "¿Se puede coleccionar el propio pasado sin terminar ocupando su lugar?",
+      "¿El cuento da miedo por lo sobrenatural o por lo que muestra de Filiberto?"
+    ],
+    nota: "Dejar hablar al curso. No cerrar la pregunta: el cuento tampoco la cierra."
+  },
+
+  /* ------------------------------------------------------------------
+     10. MINIJUEGOS
+     ------------------------------------------------------------------ */
+  minijuegos: {
+
+    // MINIJUEGO 2 — ENTRETIEMPO
+    entretiempo: {
+      titulo: "¿QUÉ ESTÁ PASANDO EN EL PARTIDO?",
+      pregunta: "Se rompe una cañería y el sótano se inunda. ¿Qué está ocurriendo realmente en el relato?",
+      opciones: [
+        {
+          texto: "Un accidente doméstico que explica de forma racional la humedad de la estatua.",
+          correcta: false,
+          feedback: "Es una lectura posible, pero se queda corta: el cuento insiste demasiado en el agua como para que sea solo un desperfecto."
+        },
+        {
+          texto: "El elemento del dios entra a la casa: el agua es la vía por la que despierta el pasado.",
+          correcta: false,
+          feedback: "Va en la dirección correcta, pero deja fuera la mitad del mecanismo: el cuento nunca elimina la explicación racional."
+        },
+        {
+          texto: "Las dos cosas a la vez, y esa ambigüedad es justamente el mecanismo del cuento.",
+          correcta: true,
+          feedback: "Exacto. Lo fantástico aquí funciona porque las dos lecturas siguen en pie: una cañería rota y un dios que despierta ocupan el mismo hecho."
+        }
+      ],
+      explicacion: "Fuentes construye lo fantástico sin obligar a elegir. Cada suceso extraño tiene una explicación cotidiana disponible —humedad, cansancio, alcohol, locura— y una explicación sobrenatural. El relato no descarta ninguna."
+    },
+
+    // MINIJUEGO 3 — VAR LITERARIO
+    var: {
+      titulo: "VAR LITERARIO",
+      escena: "Chac Mool aparece usando la bata de casa de Filiberto y sus lociones. Su piel se ve envejecida y su aspecto, cada vez más deteriorado.",
+      pregunta: "¿Qué representa principalmente esta escena?",
+      opciones: [
+        {
+          texto: "Que la estatua está enferma y va a morir pronto.",
+          correcta: false,
+          feedback: "El deterioro no apunta a una enfermedad: apunta a un contagio de costumbres."
+        },
+        {
+          texto: "Que lo sagrado se degrada al entrar en la vida moderna: el dios se contamina de lo humano.",
+          correcta: true,
+          feedback: "Sí. El dios no impone su mundo: adopta el del hombre que lo compró, y al hacerlo deja de ser dios."
+        },
+        {
+          texto: "Que Filiberto disfrazó la estatua para convencerse de que estaba viva.",
+          correcta: false,
+          feedback: "El diario no lo presenta así; y esa lectura anularía el final, donde el narrador ve la figura por sí mismo."
+        }
+      ],
+      resolucion: "REVISIÓN CONFIRMADA — LA JUGADA ES VÁLIDA",
+      explicacion: "La bata y la loción no son detalles cómicos: son la prueba de que el intercambio ya ocurrió. Chac Mool no conquista la casa desde afuera, la conquista volviéndose su habitante."
+    },
+
+    // MINIJUEGO 4 — PREDICCIÓN DEL CURSO
+    prediccion: {
+      titulo: "¿USTEDES QUÉ CREEN?",
+      pregunta: "Antes de revelar nuestra lectura: ¿qué es «Chac Mool» en el fondo?",
+      opciones: [
+        { clave: "A", texto: "Un cuento de terror: un dios sobrenatural invade la casa de un hombre común." },
+        { clave: "B", texto: "Un caso clínico: Filiberto enloquece y su diario registra el delirio." },
+        { clave: "C", texto: "Un intercambio de lugares: el dios se humaniza mientras el hombre se vuelve cosa." }
+      ],
+      nota: "Voten a mano alzada. Marquen la más votada y sigan."
+    }
+  },
+
+  /* ------------------------------------------------------------------
+     11. NOTAS DEL MODO PRESENTADOR (tecla P)
+     ------------------------------------------------------------------ */
+  notas: {
+    portada:      "Saludar, presentar el formato: exponemos «Chac Mool» como si fuera un partido de Mundial. Avisar que el curso va a participar 4 veces.",
+    previa:       "Explicar el México de mediados del siglo XX: modernización, burocracia, el pasado indígena convertido en patrimonio y también en mercancía.",
+    dt:           "Presentar a Fuentes: diplomático, boom latinoamericano, obsesión con la historia de México. Mencionar que «Chac Mool» es de su primer libro (1954).",
+    figura:       "Dar la síntesis del cuento sin spoilear el final. Explicar qué es un chac mool arqueológico (figura reclinada, ofrendas, culto al agua).",
+    alineacion:   "Presentar a los 4 personajes. Después lanzar el minijuego: pedir al curso que ayude a emparejar. No demorar más de 2 minutos.",
+    inicio:       "Conflicto central, tipo de narrador (doble: compañero + diario) y ambiente. El punto fuerte es el narrador: todo lo raro viene del diario.",
+    tema:         "Tema principal. Insistir: no es «estatua embrujada», es el pasado tratado como decoración.",
+    entretiempo:  "Minijuego 2. Dejar que voten, mostrar la respuesta igual y explicar la ambigüedad (las dos lecturas conviven).",
+    problematica: "Problemática: apropiarse del pasado sin comprenderlo. Marcar la inversión de roles amo/objeto.",
+    varLiterario: "Símbolo del agua + minijuego VAR. Aquí explicamos el recorrido del agua: cañería → sótano → exigencia → mar.",
+    prediccion:   "Votación a mano alzada. Marcar la opción más votada con el mouse o los números 1/2/3.",
+    interpretacion: "Nuestra interpretación argumentada. Ir por los 4 pasos: idea, dónde se ve, intercambio final, conclusión.",
+    jugadaClave:  "LECTURA EN VOZ ALTA. Leer el fragmento pausado. Después explicar en una frase por qué lo elegimos.",
+    cierre:       "Recomendación argumentada: mecanismo fantástico, identidad, ambigüedad. Incluir la advertencia honesta.",
+    conferencia:  "Pregunta al curso en pantalla completa. Dar tiempo real de discusión. No responderla nosotros primero.",
+    final:        "Cierre. Agradecer y dejar la frase final en pantalla."
+  }
+};
+
+</script>
+<script>
+/* js/fragmentos.js */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   fragmentos.js · guarda en el navegador el fragmento exacto del cuento
+   que ustedes peguen, para no tener que editar el código antes de exponer.
+   (Si el navegador bloquea localStorage —por ejemplo abriendo el archivo
+   en modo restringido— igual funciona todo, solo que no queda guardado.)
+   ===================================================================== */
+
+const Fragmentos = (() => {
+  const PREFIJO = "chacmool.fragmento.";
+
+  function disponible() {
+    try {
+      const k = "__test__";
+      localStorage.setItem(k, "1");
+      localStorage.removeItem(k);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  const ok = disponible();
+  const memoria = {};
+
+  return {
+    leer(id) {
+      if (!ok) return memoria[id] || "";
+      return localStorage.getItem(PREFIJO + id) || "";
+    },
+    guardar(id, texto) {
+      if (!ok) { memoria[id] = texto; return; }
+      if (texto) localStorage.setItem(PREFIJO + id, texto);
+      else localStorage.removeItem(PREFIJO + id);
+    }
+  };
+})();
+
+</script>
+<script>
+/* js/audio.js */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   audio.js · sonido sintetizado con Web Audio API.
+   No usa archivos externos: funciona sin internet y sin descargas.
+   Arranca SIEMPRE en silencio. Solo suena si el usuario lo activa.
+   ===================================================================== */
+
+const Sonido = (() => {
+  let ctx = null;
+  let master = null;
+  let capaEstadio = null;   // murmullo de público
+  let capaLluvia = null;    // lluvia (crece con la intensidad)
+  let gananciaEstadio, gananciaLluvia;
+  let activo = false;
+  let intensidad = 0;
+
+  /* --- utilidades ------------------------------------------------- */
+  function bufferRuido(segundos = 2, tipo = "blanco") {
+    const largo = ctx.sampleRate * segundos;
+    const buffer = ctx.createBuffer(1, largo, ctx.sampleRate);
+    const datos = buffer.getChannelData(0);
+    let ultimo = 0;
+    for (let i = 0; i < largo; i++) {
+      const blanco = Math.random() * 2 - 1;
+      if (tipo === "marron") {
+        ultimo = (ultimo + 0.02 * blanco) / 1.02;
+        datos[i] = ultimo * 3.2;
+      } else {
+        datos[i] = blanco;
+      }
+    }
+    return buffer;
+  }
+
+  function fuenteLoop(buffer, filtro, frecuencia, ganancia) {
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    src.loop = true;
+    const bq = ctx.createBiquadFilter();
+    bq.type = filtro;
+    bq.frequency.value = frecuencia;
+    const g = ctx.createGain();
+    g.gain.value = 0;
+    src.connect(bq).connect(g).connect(master);
+    src.start();
+    return { src, g, ganancia };
+  }
+
+  function iniciar() {
+    if (ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+
+    const marron = bufferRuido(3, "marron");
+    const blanco = bufferRuido(2, "blanco");
+
+    capaEstadio = fuenteLoop(marron, "lowpass", 700, 0.16);
+    gananciaEstadio = capaEstadio.g;
+
+    capaLluvia = fuenteLoop(blanco, "highpass", 1400, 0.10);
+    gananciaLluvia = capaLluvia.g;
+
+    aplicarAmbiente();
+  }
+
+  function aplicarAmbiente() {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    gananciaEstadio.gain.linearRampToValueAtTime(0.16 * (1 - intensidad * 0.75), t + 1.5);
+    gananciaLluvia.gain.linearRampToValueAtTime(0.11 * intensidad, t + 1.5);
+  }
+
+  /* --- efectos puntuales ------------------------------------------ */
+  function tono(frec, dur, tipo = "sine", vol = 0.25, deslizA = null) {
+    if (!ctx || !activo) return;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = tipo;
+    const t = ctx.currentTime;
+    o.frequency.setValueAtTime(frec, t);
+    if (deslizA) o.frequency.exponentialRampToValueAtTime(deslizA, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(master);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  function golpeRuido(dur, frecFiltro, vol, tipoFiltro = "bandpass") {
+    if (!ctx || !activo) return;
+    const src = ctx.createBufferSource();
+    src.buffer = bufferRuido(Math.max(dur, 0.3), "blanco");
+    const bq = ctx.createBiquadFilter();
+    bq.type = tipoFiltro;
+    bq.frequency.value = frecFiltro;
+    bq.Q.value = 1.2;
+    const g = ctx.createGain();
+    const t = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bq).connect(g).connect(master);
+    src.start(t);
+    src.stop(t + dur + 0.05);
+  }
+
+  const efectos = {
+    silbato() {
+      tono(2350, 0.42, "sine", 0.22);
+      tono(2480, 0.42, "sine", 0.16);
+      golpeRuido(0.4, 2400, 0.12);
+    },
+    gol() {
+      golpeRuido(1.8, 900, 0.3, "lowpass");
+      [0, 0.12, 0.24].forEach((d, i) => {
+        setTimeout(() => tono([392, 523, 659][i], 0.6, "sawtooth", 0.12), d * 1000);
+      });
+    },
+    tarjeta() {
+      tono(180, 0.28, "square", 0.13);
+      setTimeout(() => tono(150, 0.3, "square", 0.11), 140);
+    },
+    varBeep() {
+      [0, 0.22, 0.44].forEach(d => setTimeout(() => tono(880, 0.12, "square", 0.1), d * 1000));
+    },
+    varOk() {
+      tono(660, 0.18, "square", 0.12);
+      setTimeout(() => tono(990, 0.35, "square", 0.12), 170);
+    },
+    transicion() {
+      tono(140, 1.1, "sine", 0.2, 42);
+      golpeRuido(0.7, 600, 0.14, "highpass");
+    },
+    gota() {
+      tono(1500, 0.16, "sine", 0.09, 380);
+    },
+    piedra() {
+      tono(70, 1.6, "sine", 0.22, 30);
+      golpeRuido(1.2, 260, 0.14, "lowpass");
+    }
+  };
+
+  /* --- API --------------------------------------------------------- */
+  return {
+    get activo() { return activo; },
+
+    alternar() {
+      iniciar();
+      if (!ctx) return false;
+      if (ctx.state === "suspended") ctx.resume();
+      activo = !activo;
+      master.gain.linearRampToValueAtTime(activo ? 0.85 : 0, ctx.currentTime + 0.4);
+      return activo;
+    },
+
+    reproducir(nombre) {
+      if (!activo || !efectos[nombre]) return;
+      try { efectos[nombre](); } catch (e) { /* silencio a prueba de fallos */ }
+    },
+
+    ambiente(valor) {
+      intensidad = Math.max(0, Math.min(1, valor));
+      aplicarAmbiente();
+    }
+  };
+})();
+
+</script>
+<script>
+/* js/efectos.js */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   efectos.js · atmósfera: lluvia, intensidad, anuncios, cronómetro
+   ===================================================================== */
+
+const Efectos = (() => {
+  const cuerpo = document.body;
+  const canvas = document.getElementById("lluvia");
+  const ctx = canvas.getContext("2d");
+  const elAnuncio = document.getElementById("anuncio");
+  const elWipe = document.getElementById("wipe");
+  const elReloj = document.getElementById("reloj");
+
+  let intensidad = 0;
+  let gotas = [];
+  let animando = false;
+  let relojActual = 0;
+  let relojTimer = null;
+  let anuncioTimer = null;
+
+  /* ---------- lluvia ------------------------------------------------ */
+  function redimensionar() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function crearGota() {
+    return {
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * -window.innerHeight,
+      largo: 8 + Math.random() * 22,
+      vel: 6 + Math.random() * 12,
+      grosor: Math.random() < 0.8 ? 1 : 1.6,
+      alfa: 0.12 + Math.random() * 0.35
+    };
+  }
+
+  function ajustarGotas() {
+    const objetivo = Math.round(intensidad * 190);
+    while (gotas.length < objetivo) gotas.push(crearGota());
+    if (gotas.length > objetivo) gotas.length = objetivo;
+    if (objetivo > 0 && !animando) {
+      animando = true;
+      requestAnimationFrame(dibujar);
+    }
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    if (!gotas.length) { animando = false; return; }
+    ctx.lineCap = "round";
+    for (const g of gotas) {
+      ctx.strokeStyle = `rgba(170,215,235,${g.alfa * (0.4 + intensidad * 0.6)})`;
+      ctx.lineWidth = g.grosor;
+      ctx.beginPath();
+      ctx.moveTo(g.x, g.y);
+      ctx.lineTo(g.x - 1.5, g.y + g.largo);
+      ctx.stroke();
+      g.y += g.vel;
+      g.x -= 0.5;
+      if (g.y > window.innerHeight) {
+        Object.assign(g, crearGota(), { y: -20 });
+      }
+    }
+    requestAnimationFrame(dibujar);
+  }
+
+  /* ---------- intensidad (avance de Chac Mool) ---------------------- */
+  function setIntensidad(valor) {
+    intensidad = Math.max(0, Math.min(1, valor));
+    cuerpo.style.setProperty("--i", intensidad.toFixed(3));
+    cuerpo.dataset.intensidad =
+      intensidad < 0.25 ? "baja" : intensidad < 0.62 ? "media" : "alta";
+    cuerpo.classList.toggle("inquietante", intensidad >= 0.5);
+    ajustarGotas();
+    Sonido.ambiente(intensidad);
+  }
+
+  /* ---------- anuncios grandes (GOL, TARJETA, VAR) ------------------ */
+  function anuncio(titulo, subtitulo = "", clase = "", duracion = 1900) {
+    clearTimeout(anuncioTimer);
+    elAnuncio.innerHTML =
+      `<div class="anuncio-caja ${clase}"><h2>${titulo}</h2>${subtitulo ? `<p>${subtitulo}</p>` : ""}</div>`;
+    elAnuncio.classList.add("visible");
+    anuncioTimer = setTimeout(() => elAnuncio.classList.remove("visible"), duracion);
+  }
+
+  // Un anuncio pertenece a la escena que lo disparó: al cambiar de etapa
+  // se retira, para que nunca tape una pantalla nueva (sobre todo la lectura).
+  function limpiarAnuncio() {
+    clearTimeout(anuncioTimer);
+    elAnuncio.classList.remove("visible");
+  }
+
+  /* ---------- transición de transmisión ----------------------------- */
+  function wipe() {
+    elWipe.classList.remove("corriendo");
+    void elWipe.offsetWidth;   // reinicia la animación
+    elWipe.classList.add("corriendo");
+  }
+
+  /* ---------- cronómetro del partido -------------------------------- */
+  function reloj(minuto) {
+    clearInterval(relojTimer);
+    const destino = Math.max(0, minuto | 0);
+    if (destino === relojActual) { pintarReloj(); return; }
+    const paso = destino > relojActual ? 1 : -1;
+    relojTimer = setInterval(() => {
+      relojActual += paso;
+      pintarReloj();
+      if (relojActual === destino) clearInterval(relojTimer);
+    }, Math.max(14, 340 / Math.abs(destino - relojActual || 1)));
+  }
+
+  function pintarReloj() {
+    elReloj.textContent = String(relojActual).padStart(2, "0");
+  }
+
+  /* ---------- inicio ------------------------------------------------ */
+  redimensionar();
+  window.addEventListener("resize", () => { redimensionar(); });
+
+  return {
+    setIntensidad, anuncio, limpiarAnuncio, wipe, reloj,
+    get intensidad() { return intensidad; }
+  };
+})();
+
+</script>
+<script>
+/* js/minijuegos.js */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   minijuegos.js · las 4 interacciones con el curso
+   Regla de oro: NUNCA se puede quedar atrapado. El botón CONTINUAR
+   de la barra inferior siempre funciona, se responda o no.
+   ===================================================================== */
+
+const Minijuegos = (() => {
+
+  /* ---------- utilidades ------------------------------------------- */
+  const barajar = arr => arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  const LETRAS = ["A", "B", "C", "D"];
+
+  /* =================================================================
+     MINIJUEGO 1 — ARMA LA ALINEACIÓN
+     ================================================================= */
+  const alineacion = {
+    html() {
+      const jugadores = CONTENIDO.personajes;
+      const descripciones = barajar(jugadores.slice());
+      return `
+      <div class="alineacion" id="juegoAlineacion">
+        <div>
+          <p class="columna-titulo">CONVOCADOS</p>
+          <div class="fichas-jugador">
+            ${jugadores.map((p, i) => `
+              <button class="ficha-jugador" data-id="${p.id}">
+                <span class="num">${p.dorsal}</span>
+                <span>${p.nombre}</span>
+              </button>`).join("")}
+          </div>
+        </div>
+        <div>
+          <p class="columna-titulo">FUNCIÓN EN EL RELATO</p>
+          <div class="fichas-jugador">
+            ${descripciones.map(p => `
+              <button class="desc-opcion" data-id="${p.id}">${p.descripcionJuego}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div id="alineacionEstado"></div>`;
+    },
+
+    init(cont, api) {
+      const zona = cont.querySelector("#juegoAlineacion");
+      if (!zona) return;
+      const estado = cont.querySelector("#alineacionEstado");
+      let seleccionado = null;
+      let resueltos = 0;
+      const total = CONTENIDO.personajes.length;
+
+      zona.querySelectorAll(".ficha-jugador").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("resuelta")) return;
+          zona.querySelectorAll(".ficha-jugador").forEach(b => b.classList.remove("activa"));
+          btn.classList.add("activa");
+          seleccionado = btn;
+          Sonido.reproducir("gota");
+        });
+      });
+
+      zona.querySelectorAll(".desc-opcion").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("resuelta")) return;
+          if (!seleccionado) {
+            estado.innerHTML = `<p class="aviso"><span>👉</span> Primero elijan un personaje de la izquierda.</p>`;
+            return;
+          }
+          if (btn.dataset.id === seleccionado.dataset.id) {
+            btn.classList.add("resuelta");
+            seleccionado.classList.add("resuelta");
+            seleccionado.classList.remove("activa");
+            seleccionado = null;
+            resueltos++;
+            Sonido.reproducir("varOk");
+            if (resueltos === total) {
+              estado.innerHTML = `<p class="confirmado">✅ ALINEACIÓN CONFIRMADA</p>`;
+              Efectos.anuncio("ALINEACIÓN<br>CONFIRMADA", "MÉXICO SALE A LA CANCHA", "", 1700);
+              Sonido.reproducir("silbato");
+            } else {
+              estado.innerHTML = `<p class="aviso"><span>⚽</span> ${resueltos} de ${total} confirmados.</p>`;
+            }
+          } else {
+            btn.classList.add("error");
+            setTimeout(() => btn.classList.remove("error"), 450);
+            Sonido.reproducir("tarjeta");
+            estado.innerHTML = `<p class="aviso"><span>🟨</span> Esa no es su función. Revisen el rol dentro del relato.</p>`;
+          }
+        });
+      });
+    },
+
+    resolver(cont) {
+      // Atajo para el expositor (tecla S): completa la alineación.
+      const zona = cont.querySelector("#juegoAlineacion");
+      if (!zona) return false;
+      zona.querySelectorAll(".ficha-jugador,.desc-opcion").forEach(b => {
+        b.classList.add("resuelta");
+        b.classList.remove("activa");
+      });
+      cont.querySelector("#alineacionEstado").innerHTML = `<p class="confirmado">✅ ALINEACIÓN CONFIRMADA</p>`;
+      return true;
+    }
+  };
+
+  /* =================================================================
+     MINIJUEGO 2 — ¿QUÉ ESTÁ PASANDO EN EL PARTIDO?  (ENTRETIEMPO)
+     ================================================================= */
+  const entretiempo = {
+    html() {
+      const j = CONTENIDO.minijuegos.entretiempo;
+      return `
+      <div class="juego" id="juegoEntretiempo">
+        <p class="juego-pregunta">${j.pregunta}</p>
+        <div class="opciones">
+          ${j.opciones.map((o, i) => `
+            <button class="opcion" data-i="${i}">
+              <span class="clave">${LETRAS[i]}</span>
+              <span>${o.texto}</span>
+            </button>`).join("")}
+        </div>
+        <div id="entretiempoResultado"></div>
+      </div>`;
+    },
+
+    init(cont, api) {
+      const zona = cont.querySelector("#juegoEntretiempo");
+      if (!zona) return;
+      const j = CONTENIDO.minijuegos.entretiempo;
+      const salida = cont.querySelector("#entretiempoResultado");
+      let respondido = false;
+
+      zona.querySelectorAll(".opcion").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (respondido) return;
+          respondido = true;
+          const i = +btn.dataset.i;
+          const op = j.opciones[i];
+
+          zona.querySelectorAll(".opcion").forEach((b, k) => {
+            b.disabled = true;
+            if (j.opciones[k].correcta) b.classList.add("correcta");
+            else if (k === i) b.classList.add("incorrecta");
+          });
+          btn.classList.add("elegida");
+
+          if (op.correcta) {
+            Efectos.anuncio("¡GOL!", "MÉXICO SE PONE EN VENTAJA", "", 1800);
+            Sonido.reproducir("gol");
+            api.gol("conflicto", "COMPRENDER EL CONFLICTO");
+          } else {
+            Efectos.anuncio("🟨 TARJETA AMARILLA", "REVISA NUEVAMENTE LA EVIDENCIA", "amarilla", 1800);
+            Sonido.reproducir("tarjeta");
+          }
+
+          salida.innerHTML = `
+            <div class="resultado ${op.correcta ? "ok" : "mal"}">
+              <p class="resultado-titulo">${op.correcta ? "⚽ ¡GOL!" : "🟨 TARJETA AMARILLA — REVISA LA EVIDENCIA"}</p>
+              <p>${op.feedback}</p>
+              <p><strong>La respuesta correcta es la ${LETRAS[j.opciones.findIndex(o => o.correcta)]}.</strong> ${j.explicacion}</p>
+            </div>`;
+          salida.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+  };
+
+  /* =================================================================
+     MINIJUEGO 3 — VAR LITERARIO
+     ================================================================= */
+  const varLiterario = {
+    html() {
+      const j = CONTENIDO.minijuegos.var;
+      return `
+      <div class="juego" id="juegoVar">
+        <div class="var-caja">
+          <p class="var-escena">${j.escena}</p>
+          <p class="juego-pregunta">${j.pregunta}</p>
+          <div class="opciones">
+            ${j.opciones.map((o, i) => `
+              <button class="opcion" data-i="${i}">
+                <span class="clave">${LETRAS[i]}</span>
+                <span>${o.texto}</span>
+              </button>`).join("")}
+          </div>
+        </div>
+        <div id="varResultado"></div>
+      </div>`;
+    },
+
+    init(cont, api) {
+      const zona = cont.querySelector("#juegoVar");
+      if (!zona) return;
+      const j = CONTENIDO.minijuegos.var;
+      const salida = cont.querySelector("#varResultado");
+      let respondido = false;
+
+      zona.querySelectorAll(".opcion").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (respondido) return;
+          respondido = true;
+          const i = +btn.dataset.i;
+          const op = j.opciones[i];
+          zona.querySelectorAll(".opcion").forEach(b => b.disabled = true);
+          btn.classList.add("elegida");
+
+          // Animación de revisión
+          salida.innerHTML = `
+            <div class="var-check parpadeo">
+              <span>VAR CHECKING</span>
+              <span class="linea-var"></span>
+            </div>`;
+          Sonido.reproducir("varBeep");
+
+          setTimeout(() => {
+            zona.querySelectorAll(".opcion").forEach((b, k) => {
+              if (j.opciones[k].correcta) b.classList.add("correcta");
+              else if (k === i) b.classList.add("incorrecta");
+            });
+
+            if (op.correcta) {
+              Efectos.anuncio("REVISIÓN<br>CONFIRMADA", j.resolucion, "", 1800);
+              Sonido.reproducir("varOk");
+            } else {
+              Efectos.anuncio("REVISIÓN<br>CORREGIDA", "EL VAR RECTIFICA LA JUGADA", "amarilla", 1800);
+              Sonido.reproducir("tarjeta");
+            }
+
+            salida.innerHTML = `
+              <div class="resultado ${op.correcta ? "ok" : "mal"}">
+                <p class="resultado-titulo">${op.correcta ? "✅ " + j.resolucion : "🟨 EL VAR CORRIGE LA JUGADA"}</p>
+                <p>${op.feedback}</p>
+                <p><strong>Lectura del símbolo:</strong> ${j.explicacion}</p>
+              </div>`;
+            salida.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            api.gol("simbolo", "INTERPRETAR EL SÍMBOLO");
+          }, 2100);
+        });
+      });
+    }
+  };
+
+  /* =================================================================
+     MINIJUEGO 4 — PREDICCIÓN DEL CURSO
+     ================================================================= */
+  const prediccion = {
+    html() {
+      const j = CONTENIDO.minijuegos.prediccion;
+      return `
+      <div class="juego" id="juegoPrediccion">
+        <p class="juego-pregunta">${j.pregunta}</p>
+        <div class="opciones">
+          ${j.opciones.map((o, i) => `
+            <button class="opcion" data-i="${i}">
+              <span class="clave">${o.clave}</span>
+              <span>${o.texto}</span>
+            </button>`).join("")}
+        </div>
+        <p class="aviso"><span>🖐️</span> ${j.nota}</p>
+        <div id="prediccionResultado"></div>
+      </div>`;
+    },
+
+    init(cont, api) {
+      const zona = cont.querySelector("#juegoPrediccion");
+      if (!zona) return;
+      const j = CONTENIDO.minijuegos.prediccion;
+      const salida = cont.querySelector("#prediccionResultado");
+
+      zona.querySelectorAll(".opcion").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = +btn.dataset.i;
+          zona.querySelectorAll(".opcion").forEach(b => b.classList.remove("elegida", "correcta"));
+          btn.classList.add("elegida", "correcta");
+          Sonido.reproducir("varOk");
+          salida.innerHTML = `
+            <div class="resultado ok">
+              <p class="resultado-titulo">OPCIÓN MÁS VOTADA: ${j.opciones[i].clave}</p>
+              <p>Anotado. En la próxima pantalla revelamos el <strong>ANÁLISIS DEL DT</strong> y comparamos con lo que votó el curso.</p>
+            </div>`;
+        });
+      });
+    }
+  };
+
+  return { alineacion, entretiempo, varLiterario, prediccion };
+})();
+
+</script>
+<script>
+/* js/escenas.js */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   escenas.js · las 16 etapas de la exposición
+   Cada escena: { id, fase, minuto, intensidad, titulo, html(), init() }
+   ===================================================================== */
+
+const Escenas = (() => {
+
+  /* ---------- helpers de marcado ------------------------------------ */
+  const ET = {
+    hecho: '<span class="etiqueta etiqueta-hecho">HECHO DEL CUENTO</span>',
+    dato: '<span class="etiqueta etiqueta-dato">DATO VERIFICABLE</span>',
+    interpretacion: '<span class="etiqueta etiqueta-interpretacion">INTERPRETACIÓN NUESTRA</span>'
+  };
+  const et = t => ET[t] || "";
+
+  const rotulo = (txt, clase = "") => `<p class="rotulo ${clase}">${txt}</p>`;
+
+  const bandera = `<span class="bandera" aria-hidden="true"><i></i><i></i><i></i></span>`;
+
+  /* ---------- cancha táctica (SVG) ----------------------------------- */
+  function cancha(jugada, titulo = "") {
+    const puntos = jugada.map(p => p.join(",")).join(" ");
+    const fin = jugada[jugada.length - 1];
+    return `
+    <figure class="cancha" role="img" aria-label="Esquema táctico: ${titulo}">
+      <svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="gCesped" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f5a2e"/><stop offset="100%" stop-color="#08341b"/>
+          </linearGradient>
+          <marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#d9b25a"/>
+          </marker>
+        </defs>
+        <rect width="700" height="440" fill="url(#gCesped)"/>
+        ${Array.from({ length: 10 }, (_, i) =>
+          `<rect x="${i * 70}" y="0" width="70" height="440" fill="#ffffff" opacity="${i % 2 ? 0.03 : 0}"/>`).join("")}
+        <g stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none">
+          <rect x="24" y="24" width="652" height="392" rx="2"/>
+          <line x1="350" y1="24" x2="350" y2="416"/>
+          <circle cx="350" cy="220" r="62"/>
+          <rect x="24" y="120" width="86" height="200"/>
+          <rect x="590" y="120" width="86" height="200"/>
+          <rect x="24" y="170" width="34" height="100"/>
+          <rect x="642" y="170" width="34" height="100"/>
+        </g>
+        <circle cx="350" cy="220" r="4" fill="rgba(255,255,255,.6)"/>
+        <polyline class="jugada-linea" points="${puntos}" fill="none"
+                  stroke="#d9b25a" stroke-width="4" stroke-linecap="round"
+                  stroke-linejoin="round" marker-end="url(#flecha)" opacity=".95"/>
+        ${jugada.slice(0, -1).map((p, i) => `
+          <circle class="jugada-punto" cx="${p[0]}" cy="${p[1]}" r="9"
+                  fill="#062012" stroke="#d9b25a" stroke-width="3"
+                  style="animation-delay:${0.35 + i * 0.3}s"/>`).join("")}
+        <circle class="balon" cx="${fin[0]}" cy="${fin[1]}" r="11" fill="#f1f5f0" stroke="#050906" stroke-width="2"/>
+        <path class="balon" d="M${fin[0] - 5} ${fin[1] - 2} l5 -4 l5 4 l-2 6 h-6 z" fill="#050906" opacity=".8"/>
+      </svg>
+    </figure>`;
+  }
+
+  /* =================================================================
+     1 · PORTADA
+     ================================================================= */
+  const portada = {
+    id: "portada", fase: "PREVIA", minuto: 0, intensidad: 0,
+    titulo: "Portada — Chac Mool, Mundial Literario",
+    html: () => `
+      <div class="portada">
+        <p class="portada-supra">COPA DEL MUNDO DE LA LITERATURA · OCTAVOS DE FINAL</p>
+        <h1 class="portada-titulo">CHAC MOOL</h1>
+        <p class="portada-sub">MUNDIAL LITERARIO</p>
+        <p class="portada-pais">${bandera} MÉXICO · CARLOS FUENTES</p>
+        <button class="btn-entrar" id="btnEntrar">ENTRAR AL ESTADIO</button>
+        <p class="portada-pie">← → o ESPACIO para avanzar · P notas del presentador · M sonido · F pantalla completa</p>
+      </div>`,
+    init(cont, api) {
+      const b = cont.querySelector("#btnEntrar");
+      if (b) b.addEventListener("click", () => { Sonido.reproducir("silbato"); api.siguiente(); });
+    }
+  };
+
+  /* =================================================================
+     2 · PREVIA — LA SELECCIÓN Y SU CONTEXTO
+     ================================================================= */
+  const previa = {
+    id: "previa", fase: "LA SELECCIÓN", minuto: 0, intensidad: .04,
+    titulo: "Previa — México y su contexto",
+    html: () => {
+      const s = CONTENIDO.seleccion;
+      return `
+      ${rotulo("PREVIA DEL PARTIDO · PRESENTACIÓN DE LA SELECCIÓN")}
+      <h2 class="titular">SELECCIÓN <span class="acento">${s.pais}</span></h2>
+      <p class="bajada">${s.grupo} — <strong>${s.lema}</strong></p>
+      <div class="linea-oro"></div>
+      <div class="grid grid-lateral">
+        <div class="panel">
+          <p class="panel-titulo">FICHA OFICIAL</p>
+          <div class="stats">
+            ${s.fichaTecnica.map(f => `<div class="stat"><b>${f.rotulo}</b><span>${f.valor}</span></div>`).join("")}
+          </div>
+        </div>
+        <div class="grid grid-2">
+          ${s.contexto.map(c => `
+            <div class="panel">
+              ${et(c.tipo)}
+              <p class="panel-titulo">${c.titulo}</p>
+              <p>${c.texto}</p>
+            </div>`).join("")}
+        </div>
+      </div>`;
+    }
+  };
+
+  /* =================================================================
+     3 · EL DT — CARLOS FUENTES
+     ================================================================= */
+  const dt = {
+    id: "dt", fase: "EL DIRECTOR TÉCNICO", minuto: 0, intensidad: .08,
+    titulo: "El DT — Carlos Fuentes",
+    html: () => {
+      const d = CONTENIDO.dt;
+      return `
+      ${rotulo("CUERPO TÉCNICO · EL HOMBRE DETRÁS DE LA JUGADA", "rotulo-oro")}
+      <div class="ficha" style="margin-bottom:clamp(10px,1.4vh,18px)">
+        <div class="ficha-lateral">
+          <span class="ficha-dorsal">${d.dorsal}</span>
+          <span class="ficha-cargo">${d.cargo}</span>
+          ${bandera}
+        </div>
+        <div class="ficha-cuerpo">
+          <h2 class="ficha-nombre">${d.nombre}</h2>
+          <div class="stats">
+            ${d.stats.map(s => `<div class="stat"><b>${s.rotulo}</b><span>${s.valor}</span></div>`).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-lateral">
+        <div class="panel">
+          ${et("dato")}
+          <p class="panel-titulo">TRAYECTORIA</p>
+          ${d.bio.map(b => `<p>${b.texto}</p>`).join("")}
+        </div>
+        <div class="grid grid-2">
+          <div class="panel">
+            <p class="panel-titulo">PALMARÉS LITERARIO</p>
+            <div class="palmares">
+              ${d.obras.map(o => `
+                <div class="palmares-fila ${o.anio === "1954" ? "destacada" : ""}">
+                  <span class="palmares-anio">${o.anio}</span>
+                  <span class="palmares-titulo">${o.titulo}<i>${o.nota}</i></span>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div class="panel">
+            <p class="panel-titulo">ESTILO DE JUEGO · RASGOS DE SU LITERATURA</p>
+            <ul class="puntos">
+              ${d.rasgos.map(r => `<li><span class="marca">▸</span><span>${r.texto}</span></li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </div>`;
+    }
+  };
+
+  /* =================================================================
+     4 · LA FIGURA DEL EQUIPO — EL CUENTO
+     ================================================================= */
+  const figura = {
+    id: "figura", fase: "LA FIGURA", minuto: 0, intensidad: .12,
+    titulo: "La figura — el cuento «Chac Mool»",
+    alEntrar: api => api.gol("contexto", "COMPRENDER EL CONTEXTO"),
+    html: () => {
+      const f = CONTENIDO.figura;
+      return `
+      ${rotulo("LA FIGURA DEL EQUIPO · NÚMERO 9")}
+      <h2 class="titular">${f.titulo}</h2>
+      <p class="bajada">${f.subtitulo}</p>
+      <div class="linea-oro"></div>
+      <div class="grid grid-lateral">
+        <div class="panel">
+          ${et(f.sintesis.tipo)}
+          <p class="panel-titulo">SÍNTESIS DEL RELATO</p>
+          <p>${f.sintesis.texto}</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="panel">
+            ${et(f.datoArqueologico.tipo)}
+            <p class="panel-titulo">${f.datoArqueologico.titulo}</p>
+            <p>${f.datoArqueologico.texto}</p>
+          </div>
+          <div class="panel">
+            ${et(f.porQueImporta.tipo)}
+            <p class="panel-titulo">POR QUÉ ESTE CUENTO JUEGA DE 9</p>
+            <p>${f.porQueImporta.texto}</p>
+          </div>
+        </div>
+      </div>`;
+    }
+  };
+
+  /* =================================================================
+     5 · ALINEACIÓN — PERSONAJES + MINIJUEGO 1
+     ================================================================= */
+  const alineacion = {
+    id: "alineacion", fase: "ALINEACIÓN", minuto: 0, intensidad: .16,
+    titulo: "Alineación — personajes (minijuego 1)",
+    html: () => `
+      ${rotulo("FORMACIÓN CONFIRMADA · PERSONAJES PRINCIPALES", "rotulo-verde")}
+      <h2 class="titular-medio">LA ALINEACIÓN DE <span class="acento">CHAC MOOL</span></h2>
+      <div class="grid grid-4" style="margin:clamp(8px,1.4vh,16px) 0">
+        ${CONTENIDO.personajes.map(p => `
+          <article class="carta ${p.id === "chacmool" ? "chacmool" : ""}">
+            <span class="carta-dorsal">${p.dorsal}</span>
+            <p class="carta-posicion">${p.posicion}</p>
+            <h3 class="carta-nombre">${p.nombre}</h3>
+            <p class="carta-rol">${p.rol}</p>
+          </article>`).join("")}
+      </div>
+      <div class="panel">
+        <p class="panel-titulo">⚽ MINIJUEGO 1 — ARMA LA ALINEACIÓN</p>
+        <p style="margin-bottom:12px">Elijan un personaje y después su función dentro del relato.</p>
+        ${Minijuegos.alineacion.html()}
+      </div>`,
+    init: (cont, api) => Minijuegos.alineacion.init(cont, api),
+    resolver: cont => Minijuegos.alineacion.resolver(cont)
+  };
+
+  /* =================================================================
+     6 · PITIDO INICIAL — CONFLICTO, NARRADOR, AMBIENTE
+     ================================================================= */
+  const inicio = {
+    id: "inicio", fase: "PITIDO INICIAL", minuto: 1, intensidad: .2,
+    titulo: "Pitido inicial — conflicto, narrador y ambiente",
+    html: () => {
+      const p = CONTENIDO.partido;
+      return `
+      ${rotulo("MINUTO 1 — RUEDA EL BALÓN", "rotulo-verde")}
+      <h2 class="titular-medio">COMIENZA EL PARTIDO</h2>
+      <div class="linea-oro"></div>
+      <div class="grid grid-3">
+        <div class="panel">
+          ${et(p.conflicto.tipo)}
+          <p class="panel-titulo">${p.conflicto.titulo}</p>
+          <p>${p.conflicto.texto}</p>
+        </div>
+        <div class="panel">
+          ${et(p.narrador.tipo)}
+          <p class="panel-titulo">${p.narrador.titulo}</p>
+          <p>${p.narrador.texto}</p>
+          <p style="margin-top:10px">${et(p.narrador.extra.tipo)}<br>${p.narrador.extra.texto}</p>
+        </div>
+        <div class="panel">
+          ${et(p.ambiente.tipo)}
+          <p class="panel-titulo">${p.ambiente.titulo}</p>
+          <p>${p.ambiente.texto}</p>
+          <p style="margin-top:10px">${et(p.ambiente.extra.tipo)}<br>${p.ambiente.extra.texto}</p>
+        </div>
+      </div>`;
+    }
+  };
+
+  /* =================================================================
+     7 · MINUTO 12 — TEMA PRINCIPAL
+     ================================================================= */
+  const tema = {
+    id: "tema", fase: "PRIMER TIEMPO", minuto: 12, intensidad: .28,
+    titulo: "Minuto 12 — tema principal",
+    html: () => {
+      const t = CONTENIDO.analisis.tema;
+      return `
+      ${rotulo(t.rotulo)}
+      <h2 class="titular-medio">${t.titulo}</h2>
+      <div class="cancha-wrap" style="margin-top:clamp(8px,1.4vh,16px)">
+        ${cancha([[90, 300], [230, 230], [400, 140], [610, 200]], "primer ataque")}
+        <div>
+          <div class="panel" style="margin-bottom:10px">
+            <p class="panel-titulo">EL TEMA, EN UNA FRASE</p>
+            <p style="font-size:clamp(15px,1.5vw,21px);color:var(--blanco)">${t.enunciado}</p>
+          </div>
+          <ul class="puntos">
+            ${t.puntos.map(p => `<li><span class="marca">${p.tipo === "interpretacion" ? "🔎" : "▸"}</span><span>${et(p.tipo)}<br>${p.texto}</span></li>`).join("")}
+          </ul>
+        </div>
+      </div>`;
+    }
+  };
+
+  /* =================================================================
+     8 · MINUTO 45 — ENTRETIEMPO (MINIJUEGO 2)
+     ================================================================= */
+  const entretiempo = {
+    id: "entretiempo", fase: "ENTRETIEMPO", minuto: 45, intensidad: .38,
+    titulo: "Minuto 45 — entretiempo (minijuego 2)",
+    html: () => `
+      ${rotulo("MINUTO 45 — ENTRETIEMPO · PREGUNTA AL PÚBLICO", "rotulo-oro")}
+      <h2 class="titular-medio">${CONTENIDO.minijuegos.entretiempo.titulo}</h2>
+      <div class="linea-oro"></div>
+      ${Minijuegos.entretiempo.html()}`,
+    init: (cont, api) => Minijuegos.entretiempo.init(cont, api)
+  };
+
+  /* =================================================================
+     9 · MINUTO 58 — PROBLEMÁTICA
+     ================================================================= */
+  const problematica = {
+    id: "problematica", fase: "SEGUNDO TIEMPO", minuto: 58, intensidad: .5,
+    titulo: "Minuto 58 — problemática",
+    // Red de seguridad: si el curso falló el minijuego del entretiempo,
+    // el gol del conflicto se anota igual al avanzar.
+    alEntrar: api => api.gol("conflicto", "COMPRENDER EL CONFLICTO"),
+    html: () => {
+      const p = CONTENIDO.analisis.problematica;
+      return `
+      ${rotulo(p.rotulo)}
+      <h2 class="titular-medio">${p.titulo}</h2>
+      <div class="cancha-wrap" style="margin-top:clamp(8px,1.4vh,16px)">
+        <div>
+          <div class="panel" style="margin-bottom:10px">
+            <p class="panel-titulo">LA PROBLEMÁTICA, EN UNA FRASE</p>
+            <p style="font-size:clamp(15px,1.5vw,21px);color:var(--blanco)">${p.enunciado}</p>
+          </div>
+          <ul class="puntos">
+            ${p.puntos.map(x => `<li><span class="marca">${x.tipo === "interpretacion" ? "🔎" : "▸"}</span><span>${et(x.tipo)}<br>${x.texto}</span></li>`).join("")}
+          </ul>
+        </div>
+        ${cancha([[620, 150], [430, 210], [250, 170], [70, 230]], "contraataque")}
+      </div>`;
+    }
+  };
+
+  /* =================================================================
+     10 · MINUTO 63 — VAR LITERARIO: EL SÍMBOLO (MINIJUEGO 3)
+     ================================================================= */
+  const varLiterario = {
+    id: "varLiterario", fase: "VAR LITERARIO", minuto: 63, intensidad: .62,
+    titulo: "Minuto 63 — símbolo del agua (minijuego 3)",
+    html: () => {
+      const s = CONTENIDO.analisis.simbolo;
+      return `
+      ${rotulo(s.rotulo, "rotulo-piedra")}
+      <h2 class="titular-medio">${s.titulo}</h2>
+      <p class="bajada">${s.enunciado}</p>
+      <div class="linea-oro"></div>
+      <div class="grid grid-var">
+        <div class="recorrido">
+          ${s.recorrido.map(r => `
+            <div class="recorrido-item">
+              <span class="recorrido-etiqueta">${r.etiqueta}</span>
+              <p>${r.texto}</p>
+            </div>`).join("")}
+        </div>
+        <div class="grid" style="align-content:start">
+          <div class="panel">
+            ${et(s.lectura.tipo)}
+            <p class="panel-titulo">CÓMO LO LEEMOS</p>
+            <p>${s.lectura.texto}</p>
+          </div>
+          <div class="panel">
+            ${et(s.recursoNarrativo.tipo)}
+            <p class="panel-titulo">${s.recursoNarrativo.titulo}</p>
+            <p>${s.recursoNarrativo.texto}</p>
+          </div>
+        </div>
+        <div>
+          <p class="panel-titulo" style="margin-bottom:8px">📺 MINIJUEGO 3 — VAR LITERARIO</p>
+          ${Minijuegos.varLiterario.html()}
+        </div>
+      </div>`;
+    },
+    init: (cont, api) => Minijuegos.varLiterario.init(cont, api)
+  };
+
+  /* =================================================================
+     11 · MINUTO 74 — PREDICCIÓN DEL CURSO (MINIJUEGO 4)
+     ================================================================= */
+  const prediccion = {
+    id: "prediccion", fase: "PREDICCIÓN", minuto: 74, intensidad: .68,
+    titulo: "Minuto 74 — predicción del curso (minijuego 4)",
+    // Red de seguridad para el gol del símbolo.
+    alEntrar: api => api.gol("simbolo", "INTERPRETAR EL SÍMBOLO"),
+    html: () => `
+      ${rotulo("MINUTO 74 — CONSULTA A LA TRIBUNA", "rotulo-oro")}
+      <h2 class="titular-medio">${CONTENIDO.minijuegos.prediccion.titulo}</h2>
+      <div class="linea-oro"></div>
+      ${Minijuegos.prediccion.html()}`,
+    init: (cont, api) => Minijuegos.prediccion.init(cont, api)
+  };
+
+  /* =================================================================
+     12 · MINUTO 78 — NUESTRA INTERPRETACIÓN
+     ================================================================= */
+  const interpretacion = {
+    id: "interpretacion", fase: "JUGADA CLAVE", minuto: 78, intensidad: .78,
+    titulo: "Minuto 78 — interpretación propia (análisis del DT)",
+    alEntrar: api => api.gol("interpretacion", "INTERPRETACIÓN PROPIA"),
+    html: () => {
+      const i = CONTENIDO.analisis.interpretacion;
+      return `
+      ${rotulo(i.rotulo, "rotulo-piedra")}
+      <h2 class="titular-medio">ANÁLISIS DEL DT</h2>
+      <div class="panel" style="margin:clamp(8px,1.2vh,14px) 0">
+        ${et("interpretacion")}
+        <p class="panel-titulo">NUESTRA TESIS</p>
+        <p style="font-size:clamp(16px,1.75vw,25px);color:var(--blanco);line-height:1.35">${i.tesis}</p>
+      </div>
+      <div class="grid grid-4">
+        ${i.desarrollo.map(d => `
+          <div class="panel">
+            ${et(d.tipo)}
+            <p class="panel-titulo">${d.titulo}</p>
+            <p>${d.texto}</p>
+          </div>`).join("")}
+      </div>
+      <div class="panel" style="margin-top:10px">
+        ${et(i.contraste.tipo)}
+        <p class="panel-titulo">POR QUÉ DESCARTAMOS LA LECTURA FÁCIL</p>
+        <p>${i.contraste.texto}</p>
+      </div>`;
+    }
+  };
+
+  /* =================================================================
+     13 · JUGADA CLAVE — LECTURA EN VOZ ALTA
+     ================================================================= */
+  const jugadaClave = {
+    id: "jugadaClave", fase: "LECTURA EN VOZ ALTA", minuto: 85, intensidad: .74,
+    titulo: "Jugada clave — lectura del fragmento",
+    html: () => {
+      const f = CONTENIDO.fragmentos[0];
+      const guardado = Fragmentos.leer(f.id);
+      const texto = guardado || f.texto;
+      const pendiente = !guardado && f.pendiente;
+      return `
+      ${rotulo("⚽ LA JUGADA CLAVE · REPETICIÓN DEL PARTIDO", "rotulo-oro")}
+      <div class="lectura">
+        <h2 class="titular-chico" style="margin-bottom:14px">LECTURA EN VOZ ALTA</h2>
+        <div class="lectura-caja">
+          <p class="lectura-texto ${pendiente ? "pendiente" : ""}" id="textoFragmento">${pendiente ? "«[INSERTAR AQUÍ FRAGMENTO EXACTO DEL CUENTO]»" : `«${texto}»`}</p>
+        </div>
+        <p class="lectura-meta">${f.ubicacion} · ${f.duracion}</p>
+        <div class="lectura-acciones">
+          <button class="btn-sec" id="btnPorQue">¿POR QUÉ ELEGIMOS ESTE FRAGMENTO?</button>
+          <button class="btn-sec" id="btnPegar">✎ PEGAR FRAGMENTO</button>
+        </div>
+        <div id="zonaFragmento"></div>
+        <div id="zonaPorQue"></div>
+      </div>`;
+    },
+    init(cont) {
+      const f = CONTENIDO.fragmentos[0];
+      const zonaPorQue = cont.querySelector("#zonaPorQue");
+      const zonaFragmento = cont.querySelector("#zonaFragmento");
+
+      cont.querySelector("#btnPorQue").addEventListener("click", () => {
+        zonaPorQue.innerHTML = `
+          <div class="resultado ok" style="text-align:left;margin-top:16px">
+            <p class="resultado-titulo">POR QUÉ ESTE FRAGMENTO</p>
+            <p>${f.porQue}</p>
+          </div>`;
+        Sonido.reproducir("varOk");
+      });
+
+      cont.querySelector("#btnPegar").addEventListener("click", () => {
+        if (zonaFragmento.dataset.abierto) {
+          zonaFragmento.innerHTML = "";
+          delete zonaFragmento.dataset.abierto;
+          return;
+        }
+        zonaFragmento.dataset.abierto = "1";
+        zonaFragmento.innerHTML = `
+          <textarea class="editor-fragmento" id="editorFragmento"
+            placeholder="Peguen aquí el fragmento exacto de su edición de «Chac Mool»…">${Fragmentos.leer(f.id) || ""}</textarea>
+          <div class="lectura-acciones">
+            <button class="btn-sec" id="btnGuardarFragmento">GUARDAR</button>
+            <button class="btn-sec" id="btnBorrarFragmento">BORRAR</button>
+          </div>
+          <p class="aviso"><span>ℹ️</span> Se guarda solo en este navegador (localStorage). Para dejarlo fijo en el proyecto, péguenlo en <b>js/contenido.js</b> → <b>fragmentos[0].texto</b> y pongan <b>pendiente: false</b>.</p>`;
+
+        cont.querySelector("#btnGuardarFragmento").addEventListener("click", () => {
+          const valor = cont.querySelector("#editorFragmento").value.trim();
+          Fragmentos.guardar(f.id, valor);
+          const destino = cont.querySelector("#textoFragmento");
+          if (valor) {
+            destino.textContent = `«${valor}»`;
+            destino.classList.remove("pendiente");
+          } else {
+            destino.textContent = "«[INSERTAR AQUÍ FRAGMENTO EXACTO DEL CUENTO]»";
+            destino.classList.add("pendiente");
+          }
+          Sonido.reproducir("varOk");
+        });
+
+        cont.querySelector("#btnBorrarFragmento").addEventListener("click", () => {
+          Fragmentos.guardar(f.id, "");
+          cont.querySelector("#editorFragmento").value = "";
+          const destino = cont.querySelector("#textoFragmento");
+          destino.textContent = "«[INSERTAR AQUÍ FRAGMENTO EXACTO DEL CUENTO]»";
+          destino.classList.add("pendiente");
+        });
+      });
+    }
+  };
+
+  /* =================================================================
+     14 · MINUTO 90 — FINAL DEL PARTIDO Y RECOMENDACIÓN
+     ================================================================= */
+  const cierre = {
+    id: "cierre", fase: "MINUTO 90", minuto: 90, intensidad: .85,
+    titulo: "Minuto 90 — conclusión y recomendación",
+    html: () => {
+      const c = CONTENIDO.cierre;
+      return `
+      ${rotulo("MINUTO 90 — FINAL DEL PARTIDO", "rotulo-verde")}
+      <h2 class="titular-medio">¿RECOMENDAMOS LEER <span class="acento">CHAC MOOL</span>?</h2>
+      <p class="veredicto" style="margin:clamp(8px,1.2vh,14px) 0">⚽ ${c.veredicto}</p>
+      <div class="grid grid-4">
+        ${c.argumentos.map(a => `
+          <div class="panel">
+            ${et(a.tipo)}
+            <p class="panel-titulo">${a.titulo}</p>
+            <p>${a.texto}</p>
+          </div>`).join("")}
+      </div>`;
+    }
+  };
+
+  /* =================================================================
+     15 · CONFERENCIA DE PRENSA
+     ================================================================= */
+  const conferencia = {
+    id: "conferencia", fase: "CONFERENCIA DE PRENSA", minuto: 90, intensidad: .92,
+    titulo: "Conferencia de prensa — pregunta al curso",
+    html: () => {
+      const c = CONTENIDO.conferencia;
+      return `
+      <div class="conferencia">
+        ${rotulo("🎙️ CONFERENCIA DE PRENSA · PREGUNTA ABIERTA AL CURSO", "rotulo-piedra")}
+        <p class="conferencia-micro">🎙️</p>
+        <h2 class="conferencia-pregunta">${c.pregunta}</h2>
+        <ul class="conferencia-apoyos" id="apoyos" hidden>
+          ${c.apoyos.map(a => `<li>${a}</li>`).join("")}
+        </ul>
+        <div class="lectura-acciones">
+          <button class="btn-sec" id="btnApoyos">MOSTRAR PREGUNTAS DE APOYO</button>
+        </div>
+      </div>`;
+    },
+    init(cont) {
+      const lista = cont.querySelector("#apoyos");
+      cont.querySelector("#btnApoyos").addEventListener("click", e => {
+        lista.hidden = !lista.hidden;
+        e.target.textContent = lista.hidden ? "MOSTRAR PREGUNTAS DE APOYO" : "OCULTAR PREGUNTAS DE APOYO";
+      });
+    }
+  };
+
+  /* =================================================================
+     16 · PANTALLA FINAL
+     ================================================================= */
+  const final = {
+    id: "final", fase: "FIN DEL PARTIDO", minuto: 90, intensidad: 1,
+    titulo: "Pantalla final",
+    html: () => `
+      <div class="final">
+        ${rotulo("FIN DEL PARTIDO · MUNDIAL LITERARIO", "rotulo-piedra")}
+        <div class="final-marcador">
+          <span class="final-equipo">${bandera} MÉXICO<small>CARLOS FUENTES</small></span>
+          <span class="final-goles"><b id="finalLocal">4</b> – <b id="finalVisita">0</b></span>
+          <span class="final-equipo" style="opacity:.7">LECTURA<br>SUPERFICIAL<small>ELIMINADA</small></span>
+        </div>
+        <h2 class="titular" style="margin-top:clamp(8px,1.6vh,20px)">CHAC MOOL</h2>
+        <p class="final-frase">«${CONTENIDO.cierre.frase}»</p>
+        <div class="lectura-acciones" style="margin-top:8px">
+          <button class="btn-sec" id="btnVolverInicio">⟲ VOLVER AL INICIO</button>
+        </div>
+        <p class="portada-pie">Exposición sobre «Chac Mool», de Carlos Fuentes (Los días enmascarados, 1954).</p>
+      </div>`,
+    init(cont, api) {
+      cont.querySelector("#finalLocal").textContent = api.goles();
+      cont.querySelector("#btnVolverInicio").addEventListener("click", () => api.reiniciar());
+      Sonido.reproducir("piedra");
+    }
+  };
+
+  return [
+    portada, previa, dt, figura, alineacion, inicio, tema, entretiempo,
+    problematica, varLiterario, prediccion, interpretacion, jugadaClave,
+    cierre, conferencia, final
+  ];
+})();
+
+</script>
+<script>
+/* js/app.js */
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   app.js · motor de la exposición: navegación, marcador y controles
+   ===================================================================== */
+
+(() => {
+  /* ---------- referencias del DOM ----------------------------------- */
+  const elEscena     = document.getElementById("escena");
+  const elEscenario  = document.getElementById("escenario");
+  const elProgreso   = document.getElementById("progreso");
+  const elFase       = document.getElementById("faseActual");
+  const elContador   = document.getElementById("contador");
+  const btnAtras     = document.getElementById("btnAtras");
+  const btnSiguiente = document.getElementById("btnSiguiente");
+  const btnSonido    = document.getElementById("btnSonido");
+  const btnPresentador = document.getElementById("btnPresentador");
+  const btnPantalla  = document.getElementById("btnPantalla");
+  const btnReiniciar = document.getElementById("btnReiniciar");
+  const panelPresentador = document.getElementById("presentador");
+  const pActual      = document.getElementById("pActual");
+  const pSiguiente   = document.getElementById("pSiguiente");
+  const pNota        = document.getElementById("pNota");
+  const golesLocal   = document.getElementById("golesLocal");
+
+  /* ---------- estado ------------------------------------------------ */
+  const TOTAL = Escenas.length;
+  let indice = 0;
+  let anotados = new Set();
+  let renderizando = false;
+
+  /* ---------- marcador ---------------------------------------------- */
+  function gol(id, etiqueta) {
+    if (anotados.has(id)) return;
+    anotados.add(id);
+    golesLocal.textContent = anotados.size;
+    golesLocal.classList.add("pulso");
+    setTimeout(() => golesLocal.classList.remove("pulso"), 700);
+    Efectos.anuncio("GOL DE MÉXICO", `⚽ ${etiqueta || ""}`, "", 1600);
+    Sonido.reproducir("gol");
+  }
+
+  /* ---------- API que reciben las escenas y los minijuegos ---------- */
+  const api = {
+    siguiente: () => mover(1),
+    anterior: () => mover(-1),
+    ir: i => pintar(i),
+    gol,
+    goles: () => anotados.size,
+    reiniciar: () => reiniciar(true)
+  };
+
+  /* ---------- ajuste automático a la pantalla -----------------------
+     Si una etapa no cabe (típico en notebooks de 768px de alto), se
+     reduce apenas lo necesario para que NUNCA haya que hacer scroll
+     mientras se expone. En pantallas chicas (celular) se deja scrollear.
+     ------------------------------------------------------------------ */
+  function ajustarEscala() {
+    elEscena.style.transform = "";
+    elEscena.style.marginTop = "";
+    elEscena.style.marginBottom = "";
+    if (window.innerWidth < 780) return;
+
+    // El exceso real lo da el propio contenedor (incluye márgenes).
+    const exceso = elEscenario.scrollHeight - elEscenario.clientHeight;
+    if (exceso <= 1) return;
+
+    const alto = elEscena.getBoundingClientRect().height;
+    if (!alto) return;
+    const escala = Math.max((alto - exceso) / alto - 0.008, 0.8);
+    elEscena.style.transform = `scale(${escala.toFixed(4)})`;
+    elEscena.style.marginTop = "0";
+    elEscena.style.marginBottom = `${-Math.ceil(alto * (1 - escala))}px`;
+  }
+
+  /* ---------- barra de progreso ------------------------------------- */
+  function construirProgreso() {
+    elProgreso.innerHTML = Escenas.map(() => "<span></span>").join("");
+  }
+
+  function pintarProgreso() {
+    [...elProgreso.children].forEach((s, i) => {
+      s.className = i === indice ? "actual" : i < indice ? "vista" : "";
+    });
+    elProgreso.setAttribute("aria-valuenow", indice + 1);
+    elProgreso.setAttribute("aria-valuemax", TOTAL);
+  }
+
+  /* ---------- render de una escena ---------------------------------- */
+  function pintar(i, conTransicion = true) {
+    if (renderizando) return;
+    indice = Math.max(0, Math.min(TOTAL - 1, i));
+    const escena = Escenas[indice];
+
+    Efectos.limpiarAnuncio();
+    if (conTransicion) { Efectos.wipe(); Sonido.reproducir("transicion"); }
+
+    renderizando = true;
+    elEscena.innerHTML = `<div class="escena-int">${escena.html()}</div>`;
+    if (typeof escena.init === "function") escena.init(elEscena, api);
+    elEscenario.scrollTop = 0;
+    renderizando = false;
+
+    ajustarEscala();
+
+    // Goles garantizados: cada etapa del análisis suma su gol al llegar.
+    if (typeof escena.alEntrar === "function") escena.alEntrar(api);
+
+    Efectos.setIntensidad(escena.intensidad);
+    Efectos.reloj(escena.minuto);
+
+    elFase.textContent = escena.fase;
+    elContador.textContent = `${indice + 1} / ${TOTAL}`;
+    btnAtras.disabled = indice === 0;
+    btnSiguiente.textContent = indice === TOTAL - 1 ? "⟲ REINICIAR" : "CONTINUAR ›";
+    pintarProgreso();
+    actualizarPresentador();
+  }
+
+  function mover(paso) {
+    if (paso > 0 && indice === TOTAL - 1) { reiniciar(true); return; }
+    pintar(indice + paso);
+  }
+
+  function reiniciar(sinPreguntar = false) {
+    if (!sinPreguntar && !confirm("¿Reiniciar la exposición desde la portada?")) return;
+    anotados = new Set();
+    golesLocal.textContent = "0";
+    pintar(0);
+  }
+
+  /* ---------- modo presentador -------------------------------------- */
+  function actualizarPresentador() {
+    const actual = Escenas[indice];
+    const proxima = Escenas[indice + 1];
+    pActual.textContent = `${indice + 1}. ${actual.titulo}`;
+    pSiguiente.textContent = proxima ? `${indice + 2}. ${proxima.titulo}` : "— fin de la exposición —";
+    pNota.textContent = CONTENIDO.notas[actual.id] || "—";
+  }
+
+  function alternarPresentador() {
+    panelPresentador.hidden = !panelPresentador.hidden;
+    btnPresentador.classList.toggle("activo", !panelPresentador.hidden);
+  }
+
+  /* ---------- pantalla completa -------------------------------------- */
+  function alternarPantalla() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+  document.addEventListener("fullscreenchange", () => {
+    btnPantalla.classList.toggle("activo", !!document.fullscreenElement);
+  });
+
+  /* ---------- sonido -------------------------------------------------- */
+  btnSonido.addEventListener("click", () => {
+    const activo = Sonido.alternar();
+    btnSonido.textContent = activo ? "🔊" : "🔇";
+    btnSonido.classList.toggle("activo", activo);
+    if (activo) Sonido.reproducir("silbato");
+  });
+
+  /* ---------- botones -------------------------------------------------- */
+  btnSiguiente.addEventListener("click", () => mover(1));
+  btnAtras.addEventListener("click", () => mover(-1));
+  btnPresentador.addEventListener("click", alternarPresentador);
+  btnPantalla.addEventListener("click", alternarPantalla);
+  btnReiniciar.addEventListener("click", () => reiniciar(false));
+  document.getElementById("cerrarPresentador").addEventListener("click", alternarPresentador);
+
+  /* ---------- teclado --------------------------------------------------- */
+  document.addEventListener("keydown", e => {
+    const enTexto = /^(TEXTAREA|INPUT)$/.test(e.target.tagName);
+    if (enTexto) return;
+
+    switch (e.key) {
+      case "ArrowRight": case "PageDown": case " ": case "Spacebar":
+        e.preventDefault(); mover(1); break;
+      case "ArrowLeft": case "PageUp":
+        e.preventDefault(); mover(-1); break;
+      case "Home":
+        e.preventDefault(); pintar(0); break;
+      case "End":
+        e.preventDefault(); pintar(TOTAL - 1); break;
+      case "p": case "P":
+        alternarPresentador(); break;
+      case "m": case "M":
+        btnSonido.click(); break;
+      case "f": case "F":
+        alternarPantalla(); break;
+      case "r": case "R":
+        reiniciar(false); break;
+      case "s": case "S": {
+        // Atajo del expositor: resuelve el minijuego actual si lo permite.
+        const escena = Escenas[indice];
+        if (typeof escena.resolver === "function") escena.resolver(elEscena);
+        break;
+      }
+      case "1": case "2": case "3": case "4": {
+        const opciones = elEscena.querySelectorAll(".opcion:not(:disabled)");
+        const op = opciones[+e.key - 1];
+        if (op) op.click();
+        break;
+      }
+    }
+  });
+
+  /* ---------- reajuste ante cambios de contenido o de ventana ------------ */
+  let temporizadorAjuste = null;
+  const reajustar = () => {
+    clearTimeout(temporizadorAjuste);
+    temporizadorAjuste = setTimeout(ajustarEscala, 120);
+  };
+  new MutationObserver(reajustar).observe(elEscena, { childList: true, subtree: true });
+  window.addEventListener("resize", reajustar);
+
+  /* ---------- arranque --------------------------------------------------- */
+  construirProgreso();
+  pintar(0, false);
+  elEscenario.focus();
+})();
+
+</script>
