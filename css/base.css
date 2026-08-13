@@ -1,0 +1,305 @@
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   base.css · variables, tipografía, layout general, HUD y navegación
+   ===================================================================== */
+
+:root{
+  /* Paleta */
+  --verde-abismo:#03100a;
+  --verde-noche:#062012;
+  --verde-cancha:#0a3a1e;
+  --verde:#0e7a3c;
+  --verde-vivo:#19c063;
+  --blanco:#f1f5f0;
+  --blanco-suave:#c6d2c6;
+  --gris:#8d9a8d;
+  --rojo:#c8102e;
+  --rojo-vivo:#ef2242;
+  --oro:#d9b25a;
+  --oro-claro:#f0d79a;
+  --piedra:#6f675a;
+  --piedra-clara:#a9a091;
+  --negro:#050906;
+
+  /* Superficies */
+  --panel:rgba(6,24,14,.72);
+  --panel-solido:rgba(4,16,9,.94);
+  --borde:rgba(217,178,90,.28);
+  --borde-fuerte:rgba(217,178,90,.6);
+
+  /* Tipografía */
+  --titular:"Archivo Black","Arial Black","Helvetica Neue",Impact,system-ui,sans-serif;
+  --texto:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+
+  /* Medidas */
+  --hud-alto:clamp(56px,7vh,78px);
+  --barra-alto:clamp(56px,8vh,74px);
+  --radio:14px;
+  --sombra:0 18px 50px rgba(0,0,0,.55);
+  --transicion:.45s cubic-bezier(.22,.9,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:var(--texto);
+  color:var(--blanco);
+  background:var(--verde-abismo);
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:var(--hud-alto) 1fr var(--barra-alto);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,h4{margin:0;font-family:var(--titular);font-weight:900;letter-spacing:-.01em;line-height:.98;text-transform:uppercase}
+p{margin:0}
+button{font-family:inherit;color:inherit}
+
+::selection{background:var(--oro);color:var(--negro)}
+
+/* Scrollbar discreta */
+*::-webkit-scrollbar{width:9px;height:9px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:rgba(217,178,90,.28);border-radius:9px}
+
+/* =====================================================================
+   HUD SUPERIOR · MARCADOR
+   ===================================================================== */
+.hud{
+  position:relative;z-index:40;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:0 clamp(12px,2vw,26px);
+  background:linear-gradient(180deg,rgba(3,16,10,.96),rgba(3,16,10,.35));
+  border-bottom:1px solid var(--borde);
+  backdrop-filter:blur(6px);
+}
+
+.marcador{
+  display:flex;align-items:stretch;min-width:0;
+  border:1px solid var(--borde);
+  border-radius:6px;
+  overflow:hidden;
+  background:rgba(3,14,8,.85);
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+  transform:translateZ(0);
+}
+.marcador-torneo{
+  display:flex;align-items:center;
+  padding:0 12px;
+  font-family:var(--titular);
+  font-size:clamp(8px,.85vw,11px);
+  letter-spacing:.16em;
+  color:var(--negro);
+  background:linear-gradient(160deg,var(--oro),#a9822f);
+  writing-mode:horizontal-tb;
+}
+.marcador-cuerpo{display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:0 clamp(8px,1.2vw,18px)}
+.equipo{display:flex;align-items:center;gap:8px}
+.equipo-nombre{
+  font-family:var(--titular);
+  font-size:clamp(10px,1.15vw,15px);
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+.equipo-visita .equipo-nombre{color:var(--blanco-suave);opacity:.75}
+.bandera{display:inline-flex;width:26px;height:17px;border:1px solid rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.bandera i{flex:1}
+.bandera i:nth-child(1){background:#046a38}
+.bandera i:nth-child(2){background:#fff}
+.bandera i:nth-child(3){background:#c8102e}
+
+.tanteo{display:flex;align-items:center;gap:6px;font-family:var(--titular);font-size:clamp(16px,2vw,26px)}
+.tanteo b{
+  min-width:1.1em;text-align:center;
+  transition:color .3s,transform .3s;
+}
+.tanteo em{opacity:.45;font-style:normal}
+.tanteo b.pulso{color:var(--oro);transform:scale(1.35)}
+
+.marcador-reloj{
+  display:flex;align-items:center;
+  padding:0 12px;
+  background:rgba(200,16,46,.9);
+  font-family:var(--titular);font-size:clamp(12px,1.4vw,18px);
+  letter-spacing:.04em;
+}
+.marcador-reloj i{font-style:normal;opacity:.7;margin-left:1px}
+
+.hud-acciones{display:flex;gap:8px}
+.btn-icono{
+  width:clamp(32px,3.4vw,42px);height:clamp(32px,3.4vw,42px);
+  display:grid;place-items:center;
+  font-size:clamp(13px,1.5vw,17px);
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--borde);
+  border-radius:8px;cursor:pointer;
+  transition:var(--transicion);
+}
+.btn-icono:hover{background:rgba(217,178,90,.18);border-color:var(--borde-fuerte);transform:translateY(-1px)}
+.btn-icono.activo{background:var(--oro);color:var(--negro);border-color:var(--oro)}
+
+/* =====================================================================
+   ESCENARIO
+   ===================================================================== */
+.escenario{
+  position:relative;z-index:20;
+  overflow-y:auto;overflow-x:hidden;
+  padding:clamp(14px,2.4vh,30px) clamp(16px,3.5vw,54px);
+  display:flex;
+}
+.escenario:focus{outline:none}
+
+.escena{
+  width:100%;max-width:1400px;margin:auto;
+  transform-origin:top center;
+  transition:transform .35s ease;
+}
+/* El contenido va dentro de un envoltorio para que la animación de
+   entrada no pise el ajuste automático de escala (ver app.js). */
+.escena-int{
+  animation:entraEscena .55s cubic-bezier(.2,.85,.3,1) both;
+}
+@keyframes entraEscena{
+  from{opacity:0;transform:translateY(18px) scale(.995)}
+  to{opacity:1;transform:none}
+}
+
+/* =====================================================================
+   BARRA INFERIOR · NAVEGACIÓN
+   ===================================================================== */
+.barra{
+  position:relative;z-index:40;
+  display:flex;align-items:center;gap:clamp(10px,2vw,22px);
+  padding:0 clamp(12px,2vw,26px);
+  background:linear-gradient(0deg,rgba(3,16,10,.97),rgba(3,16,10,.35));
+  border-top:1px solid var(--borde);
+  backdrop-filter:blur(6px);
+}
+
+.btn-nav{
+  padding:clamp(9px,1.3vh,13px) clamp(14px,1.8vw,26px);
+  font-family:var(--titular);
+  font-size:clamp(10px,1.05vw,14px);
+  letter-spacing:.1em;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--borde);
+  border-radius:6px;cursor:pointer;
+  transition:var(--transicion);
+  white-space:nowrap;
+}
+.btn-nav:hover:not(:disabled){background:rgba(217,178,90,.2);border-color:var(--borde-fuerte)}
+.btn-nav:disabled{opacity:.28;cursor:not-allowed}
+.btn-nav-primario{
+  background:linear-gradient(135deg,var(--verde),#0a5b2c);
+  border-color:rgba(25,192,99,.55);
+  box-shadow:0 6px 22px rgba(14,122,60,.35);
+}
+.btn-nav-primario:hover{background:linear-gradient(135deg,var(--verde-vivo),var(--verde));transform:translateY(-1px)}
+
+.progreso{flex:1;display:flex;gap:4px;align-items:center;min-width:0}
+.progreso span{
+  flex:1;height:4px;border-radius:2px;
+  background:rgba(255,255,255,.14);
+  transition:var(--transicion);
+}
+.progreso span.vista{background:rgba(217,178,90,.55)}
+.progreso span.actual{background:var(--oro);box-shadow:0 0 12px rgba(217,178,90,.8);height:7px}
+
+.barra-info{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;white-space:nowrap}
+.barra-info #faseActual{font-family:var(--titular);font-size:clamp(9px,.95vw,12px);letter-spacing:.14em;color:var(--oro)}
+.barra-contador{font-size:clamp(9px,.9vw,11px);color:var(--gris);letter-spacing:.08em}
+
+/* =====================================================================
+   MODO PRESENTADOR
+   ===================================================================== */
+.presentador{
+  position:fixed;left:16px;bottom:calc(var(--barra-alto) + 14px);z-index:60;
+  width:min(380px,32vw);
+  padding:14px 16px 12px;
+  background:var(--panel-solido);
+  border:1px solid var(--borde-fuerte);
+  border-left:4px solid var(--oro);
+  border-radius:10px;
+  box-shadow:var(--sombra);
+  font-size:13px;line-height:1.45;
+  animation:entraEscena .3s both;
+}
+.presentador[hidden]{display:none}
+.presentador header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.presentador-tag{font-family:var(--titular);font-size:10px;letter-spacing:.18em;color:var(--oro)}
+.presentador-cerrar{background:none;border:none;cursor:pointer;font-size:14px;opacity:.6}
+.presentador-cerrar:hover{opacity:1}
+.presentador-linea{font-size:12px;color:var(--blanco-suave);margin-bottom:3px}
+.presentador-linea b{font-family:var(--titular);font-size:10px;letter-spacing:.12em;color:var(--gris);margin-right:6px}
+.presentador-nota{
+  margin-top:8px;padding-top:8px;
+  border-top:1px dashed rgba(217,178,90,.3);
+  color:var(--blanco);
+}
+.presentador-teclas{margin-top:10px;font-size:10.5px;color:var(--gris);letter-spacing:.03em}
+
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+.oculto{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width:900px){
+  .marcador-torneo{display:none}
+  .equipo-visita .equipo-nombre{display:none}
+  .presentador{width:calc(100vw - 32px);left:16px}
+  .barra-info{display:none}
+}
+@media (max-width:620px){
+  .btn-nav{padding:9px 12px;font-size:10px}
+  .progreso{display:none}
+  .hud{gap:8px;padding:0 10px}
+  .hud-acciones{gap:6px}
+  .btn-icono{width:30px;height:30px;font-size:13px}
+  .marcador-cuerpo{gap:7px;padding:0 8px}
+  .marcador-reloj{padding:0 8px}
+}
+@media (max-width:480px){
+  .equipo-local .equipo-nombre{display:none}
+}
+
+/* Modo compacto para notebooks de pantalla baja (1366×768 y similares).
+   Reduce alturas y tipografías para que cada etapa quepa sin scroll. */
+@media (max-height:820px){
+  :root{--hud-alto:50px;--barra-alto:52px}
+  .escenario{padding:10px clamp(14px,2.6vw,34px)}
+  .titular{font-size:clamp(24px,3.9vw,46px)}
+  .titular-medio{font-size:clamp(20px,2.8vw,34px)}
+  .bajada{font-size:clamp(13px,1.25vw,16px)}
+  .panel{padding:10px 13px}
+  .panel p{font-size:clamp(12px,1.02vw,14.5px);line-height:1.42}
+  .panel-titulo{font-size:11px;margin-bottom:5px}
+  .rotulo{margin-bottom:7px;padding:4px 14px 4px 10px}
+  .linea-oro{margin:7px 0}
+  .puntos li,.recorrido-item{padding:7px 11px;font-size:clamp(12px,1.02vw,14.5px)}
+  .opcion{padding:9px 13px;font-size:clamp(12.5px,1.1vw,15px)}
+  .carta{padding:10px 13px}
+  .carta-rol{font-size:clamp(11.5px,1vw,14px)}
+  .stat{padding:6px 10px}
+  .palmares-fila{padding:5px 12px}
+  .etiqueta{margin-bottom:4px}
+  .juego-pregunta{font-size:clamp(15px,1.7vw,22px);margin-bottom:10px}
+  .grid,.recorrido,.opciones,.puntos{gap:7px}
+  .carta-nombre{font-size:clamp(16px,1.8vw,22px);margin:3px 0 6px}
+  .carta-dorsal{font-size:clamp(34px,4vw,52px)}
+  .var-escena{padding:10px 14px;margin-bottom:10px;font-size:clamp(13px,1.3vw,17px)}
+  .var-caja{padding:12px}
+  .ficha-jugador,.desc-opcion{padding:8px 12px}
+  .ficha-cuerpo,.ficha-lateral{padding:12px 14px}
+  .ficha-nombre{font-size:clamp(20px,2.8vw,38px);margin-bottom:7px}
+  .ficha-dorsal{font-size:clamp(32px,4.4vw,60px)}
+  .lectura-caja{padding:clamp(16px,3vh,32px) clamp(16px,3vw,40px)}
+  .conferencia-pregunta{font-size:clamp(19px,2.9vw,38px)}
+}

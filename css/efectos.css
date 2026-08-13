@@ -1,0 +1,177 @@
+/* =====================================================================
+   CHAC MOOL — MUNDIAL LITERARIO
+   efectos.css · atmósfera del estadio y toma de control de Chac Mool
+   La variable --i (0 → 1) la controla js/efectos.js y mide cuánto
+   ha avanzado Chac Mool sobre la transmisión.
+   ===================================================================== */
+
+body{--i:0}
+
+.capas{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.capa{position:absolute;inset:0}
+
+/* ---------- Estadio: césped, tribuna, noche -------------------------- */
+.capa-estadio{
+  background:
+    radial-gradient(120% 80% at 50% 118%,rgba(25,192,99,.30),transparent 62%),
+    radial-gradient(90% 60% at 50% -20%,rgba(14,122,60,.28),transparent 70%),
+    linear-gradient(180deg,#03100a 0%,#04170d 40%,#062012 70%,#0a3a1e 100%);
+  /* el verde del estadio se va apagando hacia la piedra */
+  filter:saturate(calc(1 - var(--i) * .6)) brightness(calc(1 - var(--i) * .3));
+  transition:filter 1.4s ease;
+}
+.capa-estadio::before{
+  /* franjas del césped */
+  content:"";position:absolute;left:-30%;right:-30%;bottom:0;height:46%;
+  background:repeating-linear-gradient(90deg,
+    rgba(255,255,255,.045) 0 6%,transparent 6% 12%);
+  transform:perspective(600px) rotateX(72deg);
+  transform-origin:bottom center;
+  opacity:calc(.85 - var(--i) * .55);
+  transition:opacity 1.2s ease;
+}
+.capa-estadio::after{
+  /* línea de fondo + círculo central insinuado */
+  content:"";position:absolute;left:50%;bottom:-14%;
+  width:min(70vw,900px);aspect-ratio:1;transform:translateX(-50%) perspective(600px) rotateX(74deg);
+  border:2px solid rgba(255,255,255,.09);border-radius:50%;
+  opacity:calc(.7 - var(--i) * .5);
+  transition:opacity 1.2s ease;
+}
+
+/* ---------- Focos del estadio ---------------------------------------- */
+.capa-focos{
+  background:
+    radial-gradient(closest-side at 12% -8%,rgba(255,255,240,.20),transparent 70%),
+    radial-gradient(closest-side at 88% -8%,rgba(255,255,240,.18),transparent 70%),
+    radial-gradient(closest-side at 50% -14%,rgba(255,255,240,.12),transparent 72%);
+  opacity:calc(1 - var(--i) * .55);
+  transition:opacity 1.2s ease;
+}
+body.inquietante .capa-focos{animation:falloLuz 7s infinite}
+@keyframes falloLuz{
+  0%,88%,100%{opacity:calc(1 - var(--i) * .55)}
+  89%{opacity:calc(.25 - var(--i) * .2)}
+  90.5%{opacity:calc(.9 - var(--i) * .5)}
+  91.5%{opacity:calc(.15 - var(--i) * .1)}
+  93%{opacity:calc(1 - var(--i) * .55)}
+}
+
+/* ---------- Textura de piedra prehispánica --------------------------- */
+.capa-piedra{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23r)' opacity='.55'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+  opacity:calc(var(--i) * .55);
+  transition:opacity 1.4s ease;
+}
+.capa-piedra::after{
+  /* grietas que se abren en la transmisión */
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(112deg,transparent 39.6%,rgba(0,0,0,.55) 39.8%,transparent 40.3%),
+    linear-gradient(-74deg,transparent 71.6%,rgba(0,0,0,.45) 71.8%,transparent 72.2%),
+    linear-gradient(96deg,transparent 18.6%,rgba(0,0,0,.35) 18.75%,transparent 19.1%);
+  opacity:calc(var(--i) * var(--i) * .9);
+  transition:opacity 1.4s ease;
+}
+
+/* ---------- Agua que sube -------------------------------------------- */
+.capa-agua{
+  top:auto;bottom:0;
+  height:calc(var(--i) * 26vh);
+  background:linear-gradient(180deg,rgba(10,60,80,.02),rgba(8,44,58,.45) 55%,rgba(4,26,36,.72));
+  transition:height 1.4s cubic-bezier(.4,.1,.2,1);
+  backdrop-filter:blur(1.5px);
+}
+.agua-superficie{
+  position:absolute;left:-50%;right:-50%;top:0;height:3px;
+  background:linear-gradient(90deg,transparent,rgba(150,220,240,.5),transparent);
+  animation:oleaje 5s ease-in-out infinite;
+  opacity:calc(var(--i) * .9);
+}
+@keyframes oleaje{
+  0%,100%{transform:translateX(-4%) scaleY(1)}
+  50%{transform:translateX(4%) scaleY(2.2)}
+}
+
+/* ---------- Viñeta y ruido de transmisión ---------------------------- */
+.capa-vineta{
+  background:radial-gradient(120% 100% at 50% 45%,transparent 38%,rgba(0,0,0,.5) 78%,rgba(0,0,0,.85) 100%);
+  opacity:calc(.55 + var(--i) * .45);
+  transition:opacity 1.2s ease;
+}
+.capa-scan{
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);
+  opacity:calc(.25 + var(--i) * .35);
+  mix-blend-mode:overlay;
+}
+
+/* La interfaz se vuelve pétrea y húmeda al final */
+body[data-intensidad="alta"] .panel,
+body[data-intensidad="alta"] .carta{
+  border-color:rgba(160,150,130,.35);
+  background-image:linear-gradient(180deg,rgba(111,103,90,.16),transparent 60%);
+}
+body[data-intensidad="alta"] .hud,
+body[data-intensidad="alta"] .barra{
+  border-color:rgba(160,150,130,.3);
+}
+
+/* ---------- Transición de televisión (wipe) --------------------------- */
+.wipe{
+  position:fixed;inset:0;z-index:90;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(217,178,90,.9) 42%,rgba(200,16,46,.9) 50%,rgba(3,16,10,.98) 58%,transparent 100%);
+  transform:translateX(-115%);
+  opacity:0;
+}
+.wipe.corriendo{animation:pasarWipe .62s cubic-bezier(.5,0,.2,1)}
+@keyframes pasarWipe{
+  0%{transform:translateX(-115%);opacity:1}
+  100%{transform:translateX(115%);opacity:1}
+}
+
+/* ---------- Anuncios grandes: GOL, VAR, TARJETA ----------------------- */
+.anuncio{
+  position:fixed;inset:0;z-index:80;
+  display:none;place-items:center;
+  pointer-events:none;
+}
+.anuncio.visible{display:grid}
+.anuncio-caja{
+  padding:clamp(18px,3vh,34px) clamp(28px,6vw,90px);
+  text-align:center;
+  border-radius:14px;
+  background:rgba(3,14,8,.9);
+  border:2px solid var(--oro);
+  box-shadow:0 30px 90px rgba(0,0,0,.75);
+  animation:golpe .5s cubic-bezier(.2,1.5,.4,1) both;
+}
+.anuncio-caja h2{
+  font-size:clamp(34px,7vw,104px);
+  /* line-height y padding generosos: con background-clip:text, todo lo que
+     sobresalga de la caja (las tildes de MÉXICO) se recorta y desaparece. */
+  line-height:1.05;
+  padding-top:.06em;
+  background:linear-gradient(180deg,#fff,var(--oro-claro) 55%,#a9822f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.anuncio-caja p{
+  margin-top:8px;
+  font-family:var(--titular);
+  font-size:clamp(11px,1.4vw,18px);
+  letter-spacing:.2em;color:var(--blanco-suave);
+}
+.anuncio-caja.amarilla{border-color:#ffcc4d}
+.anuncio-caja.amarilla h2{background:linear-gradient(180deg,#fff2c2,#ffcc4d 55%,#c99a1a);-webkit-background-clip:text;background-clip:text}
+.anuncio-caja.piedra{border-color:var(--piedra-clara)}
+.anuncio-caja.piedra h2{background:linear-gradient(180deg,#e6e0d4,#a9a091 55%,#5c554a);-webkit-background-clip:text;background-clip:text}
+@keyframes golpe{
+  0%{opacity:0;transform:scale(1.7) rotate(-3deg)}
+  60%{opacity:1;transform:scale(.97) rotate(.4deg)}
+  100%{opacity:1;transform:none}
+}
+
+/* ---------- Accesibilidad: menos movimiento --------------------------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.15s !important}
+}

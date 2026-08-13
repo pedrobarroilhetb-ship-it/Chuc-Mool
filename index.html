@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chac Mool — Mundial Literario</title>
+<meta name="description" content="Exposición interactiva sobre «Chac Mool» de Carlos Fuentes, con formato de transmisión de Copa del Mundo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2306210f'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23d4a537' stroke-width='6'/%3E%3Cpath d='M50 30v40M30 50h40' stroke='%23d4a537' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/broadcast.css">
+<link rel="stylesheet" href="css/efectos.css">
+</head>
+<body data-intensidad="0">
+
+<!-- ===== CAPAS AMBIENTALES (estadio → piedra y agua) ===== -->
+<div class="capas" aria-hidden="true">
+  <div class="capa capa-estadio"></div>
+  <div class="capa capa-focos"></div>
+  <div class="capa capa-piedra"></div>
+  <canvas class="capa capa-lluvia" id="lluvia"></canvas>
+  <div class="capa capa-agua"><div class="agua-superficie"></div></div>
+  <div class="capa capa-vineta"></div>
+  <div class="capa capa-scan"></div>
+</div>
+
+<!-- ===== HUD SUPERIOR: MARCADOR ===== -->
+<header class="hud" id="hud">
+  <div class="marcador" id="marcador">
+    <span class="marcador-torneo">MUNDIAL LITERARIO</span>
+    <div class="marcador-cuerpo">
+      <span class="equipo equipo-local">
+        <span class="bandera" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="equipo-nombre">MÉXICO</span>
+      </span>
+      <span class="tanteo"><b id="golesLocal">0</b><em>–</em><b id="golesVisita">0</b></span>
+      <span class="equipo equipo-visita">
+        <span class="equipo-nombre">LECTURA SUPERFICIAL</span>
+      </span>
+    </div>
+    <span class="marcador-reloj"><b id="reloj">00</b><i>'</i></span>
+  </div>
+
+  <div class="hud-acciones">
+    <button class="btn-icono" id="btnSonido" title="Sonido (M)" aria-label="Activar o desactivar sonido">🔇</button>
+    <button class="btn-icono" id="btnPresentador" title="Modo presentador (P)" aria-label="Modo presentador">🎧</button>
+    <button class="btn-icono" id="btnPantalla" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+    <button class="btn-icono" id="btnReiniciar" title="Reiniciar experiencia (R)" aria-label="Reiniciar">⟲</button>
+  </div>
+</header>
+
+<!-- ===== ESCENA ===== -->
+<main class="escenario" id="escenario" tabindex="-1">
+  <section class="escena" id="escena"></section>
+</main>
+
+<!-- ===== BARRA INFERIOR: NAVEGACIÓN ===== -->
+<footer class="barra" id="barra">
+  <button class="btn-nav" id="btnAtras" aria-label="Sección anterior">‹ ATRÁS</button>
+  <div class="progreso" id="progreso" role="progressbar" aria-label="Avance de la exposición"></div>
+  <div class="barra-info">
+    <span id="faseActual">PREVIA</span>
+    <span class="barra-contador" id="contador">1 / 16</span>
+  </div>
+  <button class="btn-nav btn-nav-primario" id="btnSiguiente" aria-label="Siguiente sección">CONTINUAR ›</button>
+</footer>
+
+<!-- ===== MODO PRESENTADOR ===== -->
+<aside class="presentador" id="presentador" hidden>
+  <header>
+    <span class="presentador-tag">MODO PRESENTADOR</span>
+    <button class="presentador-cerrar" id="cerrarPresentador" aria-label="Cerrar modo presentador">✕</button>
+  </header>
+  <p class="presentador-linea"><b>AHORA:</b> <span id="pActual">—</span></p>
+  <p class="presentador-linea"><b>SIGUE:</b> <span id="pSiguiente">—</span></p>
+  <p class="presentador-nota" id="pNota">—</p>
+  <p class="presentador-teclas">← → avanzar · ESPACIO seguir · P notas · M sonido · F pantalla · R reiniciar</p>
+</aside>
+
+<!-- ===== CAPA DE ANUNCIOS (GOL, VAR, TRANSICIONES) ===== -->
+<div class="anuncio" id="anuncio" aria-live="polite"></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<script src="js/contenido.js"></script>
+<script src="js/fragmentos.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/efectos.js"></script>
+<script src="js/minijuegos.js"></script>
+<script src="js/escenas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
