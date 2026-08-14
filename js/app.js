@@ -172,11 +172,16 @@
 
   /* ---------- teclado --------------------------------------------------- */
   document.addEventListener("keydown", e => {
-    const enTexto = /^(TEXTAREA|INPUT)$/.test(e.target.tagName);
-    if (enTexto) return;
+    if (/^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
+
+    // Si el foco está en un botón del juego, ESPACIO lo activa (no avanza).
+    const enBotonDeJuego = e.target.tagName === "BUTTON" && elEscena.contains(e.target);
 
     switch (e.key) {
-      case "ArrowRight": case "PageDown": case " ": case "Spacebar":
+      case " ": case "Spacebar":
+        if (enBotonDeJuego) return;
+        e.preventDefault(); mover(1); break;
+      case "ArrowRight": case "PageDown":
         e.preventDefault(); mover(1); break;
       case "ArrowLeft": case "PageUp":
         e.preventDefault(); mover(-1); break;
@@ -205,6 +210,17 @@
         break;
       }
     }
+  });
+
+  /* ---------- tarjetas que se abren al tocarlas --------------------------
+     En pantalla se ve solo el titular; el detalle se despliega aquí.
+     ------------------------------------------------------------------ */
+  elEscena.addEventListener("click", e => {
+    const tarjeta = e.target.closest("[data-revelar]");
+    if (!tarjeta) return;
+    tarjeta.classList.toggle("abierta");
+    Sonido.reproducir("gota");
+    reajustar();
   });
 
   /* ---------- reajuste ante cambios de contenido o de ventana ------------ */

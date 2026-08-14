@@ -283,20 +283,20 @@ button{font-family:inherit;color:inherit}
   .panel-titulo{font-size:11px;margin-bottom:5px}
   .rotulo{margin-bottom:7px;padding:4px 14px 4px 10px}
   .linea-oro{margin:7px 0}
-  .puntos li,.recorrido-item{padding:7px 11px;font-size:clamp(12px,1.02vw,14.5px)}
   .opcion{padding:9px 13px;font-size:clamp(12.5px,1.1vw,15px)}
-  .carta{padding:10px 13px}
-  .carta-rol{font-size:clamp(11.5px,1vw,14px)}
-  .stat{padding:6px 10px}
+  .tarjeta{padding:9px 32px 9px 12px}
+  .tarjeta-breve{font-size:clamp(12.5px,1.15vw,15.5px)}
+  .frase-clave{font-size:clamp(14px,1.6vw,21px);margin:6px 0}
+  .ficha{padding:7px 11px}
+  .voz{min-height:92px;padding:10px 12px}
+  .stat,.tira-datos span{padding:6px 10px}
   .palmares-fila{padding:5px 12px}
   .etiqueta{margin-bottom:4px}
   .juego-pregunta{font-size:clamp(15px,1.7vw,22px);margin-bottom:10px}
-  .grid,.recorrido,.opciones,.puntos{gap:7px}
-  .carta-nombre{font-size:clamp(16px,1.8vw,22px);margin:3px 0 6px}
-  .carta-dorsal{font-size:clamp(34px,4vw,52px)}
+  .grid,.opciones,.banca-fichas{gap:7px}
   .var-escena{padding:10px 14px;margin-bottom:10px;font-size:clamp(13px,1.3vw,17px)}
   .var-caja{padding:12px}
-  .ficha-jugador,.desc-opcion{padding:8px 12px}
+  .arco{width:min(320px,42vw)}
   .ficha-cuerpo,.ficha-lateral{padding:12px 14px}
   .ficha-nombre{font-size:clamp(20px,2.8vw,38px);margin-bottom:7px}
   .ficha-dorsal{font-size:clamp(32px,4.4vw,60px)}

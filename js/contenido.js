@@ -1,212 +1,206 @@
 /* =====================================================================
    CHAC MOOL — MUNDIAL LITERARIO
-   contenido.js  ·  TODO EL TEXTO ACADÉMICO DE LA EXPOSICIÓN VIVE AQUÍ.
+   contenido.js  ·  TODO EL TEXTO DE LA EXPOSICIÓN VIVE AQUÍ.
    ---------------------------------------------------------------------
-   Si quieren cambiar un dato, un análisis o una cita, edítenlo en este
-   archivo. No hace falta tocar el resto del código.
+   REGLA DE ORO DE ESTE ARCHIVO: en pantalla va POCO TEXTO.
+   Cada bloque tiene dos partes:
 
-   CONVENCIÓN IMPORTANTE PARA LA PAUTA:
-     tipo: "hecho"          -> ocurre literalmente en el cuento
-     tipo: "dato"           -> dato verificable externo (autor, historia, arqueología)
-     tipo: "interpretacion" -> lectura propia del grupo (se marca en pantalla)
+       breve   → lo que se ve siempre. Máximo una línea. Se lee de lejos.
+       detalle → lo que aparece SOLO si hacen clic en la tarjeta.
 
-   CITAS TEXTUALES:
-     Este proyecto se construyó SIN el archivo del cuento a la vista, así
-     que NO hay ninguna cita textual inventada. Los fragmentos para leer
-     en voz alta están como espacios en blanco marcados con
-     pendiente: true. Peguen ahí el texto exacto de su edición
-     (o úsen el botón "Pegar fragmento" dentro de la presentación).
+   Ustedes explican hablando; la pantalla solo apoya. El detalle está
+   para respaldar frente al profesor, no para leerlo en voz alta.
+
+   ETIQUETAS (aparecen chiquitas en el detalle):
+       tipo: "hecho"          -> ocurre literalmente en el cuento
+       tipo: "dato"           -> dato verificable externo
+       tipo: "interpretacion" -> lectura propia del grupo
+
+   CITAS TEXTUALES: no hay ninguna inventada. Los fragmentos para leer en
+   voz alta están vacíos y marcados con pendiente: true.
    ===================================================================== */
 
 const CONTENIDO = {
 
-  /* ------------------------------------------------------------------
-     1. LA SELECCIÓN — PAÍS Y CONTEXTO
-     ------------------------------------------------------------------ */
+  /* ==================================================================
+     1. LA SELECCIÓN — MÉXICO Y SU CONTEXTO
+     ================================================================== */
   seleccion: {
     pais: "MÉXICO",
-    grupo: "GRUPO A — LITERATURA HISPANOAMERICANA DEL SIGLO XX",
     lema: "El pasado nunca se fue del estadio.",
-    fichaTecnica: [
-      { rotulo: "Selección",      valor: "México" },
-      { rotulo: "Confederación",  valor: "Literatura hispanoamericana" },
-      { rotulo: "Director técnico", valor: "Carlos Fuentes (1928–2012)" },
-      { rotulo: "Figura",         valor: "«Chac Mool» (1954)" },
-      { rotulo: "Debut del cuento", valor: "Libro Los días enmascarados" },
-      { rotulo: "Estilo de juego", valor: "Realismo que se quiebra hacia lo fantástico" }
+    ficha: [
+      { rotulo: "Selección", valor: "México" },
+      { rotulo: "DT", valor: "Carlos Fuentes" },
+      { rotulo: "Figura", valor: "«Chac Mool», 1954" },
+      { rotulo: "Estilo", valor: "Realismo que se quiebra" }
     ],
     contexto: [
       {
         tipo: "dato",
-        titulo: "México a mediados del siglo XX",
-        texto: "México sale de la Revolución (1910–1920) y entra en décadas de modernización, crecimiento urbano y un Estado fuerte que gobierna casi sin oposición. La capital se llena de oficinas, empleados públicos y clase media."
+        clave: "1950",
+        breve: "Un país que se moderniza a toda velocidad",
+        detalle: "Después de la Revolución, México crece, se urbaniza y se llena de oficinas y clase media. Ese es el mundo de Filiberto."
       },
       {
         tipo: "dato",
-        titulo: "Una identidad en discusión",
-        texto: "En esos años el país discute qué significa ser mexicano: el Estado exalta el pasado indígena en museos, murales y monumentos, mientras la vida diaria avanza hacia lo moderno, lo urbano y lo estadounidense."
+        clave: "IDENTIDAD",
+        breve: "Discute qué significa ser mexicano",
+        detalle: "El Estado exalta el pasado indígena en museos y murales, mientras la vida diaria avanza hacia lo moderno y lo urbano."
       },
       {
         tipo: "dato",
-        titulo: "El pasado convertido en objeto",
-        texto: "El arte prehispánico pasa a ser patrimonio nacional, pero también mercancía: piezas y réplicas se venden en mercados como La Lagunilla y decoran casas particulares."
+        clave: "MERCADO",
+        breve: "El pasado también se vende",
+        detalle: "El arte prehispánico es patrimonio nacional y a la vez mercancía: piezas y réplicas se venden en mercados y decoran casas."
       },
       {
         tipo: "interpretacion",
-        titulo: "Por qué esto importa para el cuento",
-        texto: "«Chac Mool» se escribe justo en esa tensión: un país que colecciona su pasado sin creer en él. El cuento pone esa contradicción dentro de una casa."
+        clave: "POR ESO",
+        breve: "Un país que colecciona su propio origen",
+        detalle: "«Chac Mool» nace de esa contradicción y la mete dentro de una casa: ¿qué pasa cuando el pasado deja de ser adorno?"
       }
     ]
   },
 
-  /* ------------------------------------------------------------------
+  /* ==================================================================
      2. EL DT — CARLOS FUENTES
-     ------------------------------------------------------------------ */
+     ================================================================== */
   dt: {
     nombre: "CARLOS FUENTES",
     cargo: "DIRECTOR TÉCNICO",
     dorsal: "28",
     stats: [
       { rotulo: "Nacionalidad", valor: "Mexicano" },
-      { rotulo: "Nace", valor: "1928, Ciudad de Panamá" },
-      { rotulo: "Muere", valor: "2012, Ciudad de México" },
-      { rotulo: "Generación", valor: "Boom latinoamericano" },
-      { rotulo: "Registro", valor: "Novela · cuento · ensayo" },
-      { rotulo: "Debut", valor: "Los días enmascarados (1954)" }
+      { rotulo: "Nace", valor: "1928" },
+      { rotulo: "Muere", valor: "2012" },
+      { rotulo: "Generación", valor: "Boom latinoamericano" }
     ],
-    bio: [
+    claves: [
       {
         tipo: "dato",
-        texto: "Hijo de un diplomático mexicano, creció entre varios países y después fue él mismo diplomático y embajador. Su literatura nace de esa doble mirada: adentro y afuera de México."
+        clave: "ORIGEN",
+        breve: "Hijo de diplomático: creció mirando México desde afuera",
+        detalle: "Vivió en varios países y después fue diplomático y embajador. Su literatura nace de esa doble mirada."
       },
       {
         tipo: "dato",
-        texto: "Es una de las figuras centrales del boom latinoamericano, junto a García Márquez, Vargas Llosa y Cortázar."
+        clave: "LUGAR",
+        breve: "Figura central del boom latinoamericano",
+        detalle: "Junto a García Márquez, Vargas Llosa y Cortázar. Premio Rómulo Gallegos 1977, Cervantes 1987, Príncipe de Asturias 1994."
       },
       {
         tipo: "dato",
-        texto: "Recibió, entre otros, el Premio Rómulo Gallegos (1977), el Premio Cervantes (1987) y el Premio Príncipe de Asturias de las Letras (1994)."
+        clave: "SU JUEGO",
+        breve: "Mete lo fantástico en lo cotidiano, sin avisar",
+        detalle: "Trabaja con la historia de México como personaje activo, narradores múltiples y diarios, y critica a la clase media surgida tras la Revolución."
       }
     ],
     obras: [
-      { titulo: "Los días enmascarados", anio: "1954", nota: "Cuentos. Aquí aparece «Chac Mool»." },
-      { titulo: "La región más transparente", anio: "1958", nota: "Novela sobre la Ciudad de México." },
-      { titulo: "Aura", anio: "1962", nota: "Novela corta fantástica." },
-      { titulo: "La muerte de Artemio Cruz", anio: "1962", nota: "La Revolución vista desde su fracaso." },
-      { titulo: "Terra Nostra", anio: "1975", nota: "Gran novela histórica." },
-      { titulo: "Gringo viejo", anio: "1985", nota: "México y Estados Unidos frente a frente." }
-    ],
-    rasgos: [
-      { tipo: "dato", texto: "Obsesión con la historia de México: el pasado no es decorado, es un personaje activo." },
-      { tipo: "dato", texto: "Mezcla lo cotidiano con lo fantástico sin avisar al lector." },
-      { tipo: "dato", texto: "Trabaja con narradores múltiples, diarios, cartas y saltos de voz." },
-      { tipo: "dato", texto: "Critica a la clase media y a la burocracia surgidas después de la Revolución." }
+      { anio: "1954", titulo: "Los días enmascarados", nota: "Aquí está «Chac Mool»" },
+      { anio: "1958", titulo: "La región más transparente" },
+      { anio: "1962", titulo: "Aura" },
+      { anio: "1962", titulo: "La muerte de Artemio Cruz" },
+      { anio: "1975", titulo: "Terra Nostra" },
+      { anio: "1985", titulo: "Gringo viejo" }
     ]
   },
 
-  /* ------------------------------------------------------------------
+  /* ==================================================================
      3. LA FIGURA — EL CUENTO
-     ------------------------------------------------------------------ */
+     ================================================================== */
   figura: {
     titulo: "CHAC MOOL",
-    subtitulo: "Cuento · publicado en Los días enmascarados (1954)",
-    sintesis: {
-      tipo: "hecho",
-      texto: "Filiberto, un empleado de oficina aficionado al arte indígena, compra una réplica de tamaño natural de un Chac Mool y la instala en el sótano de su casa. Una cañería rota inunda el sótano y, según su diario, la estatua empieza a ablandarse, cobra vida y va tomando el control de la casa. Filiberto pierde su trabajo, huye a Acapulco y muere ahogado. Un compañero de oficina traslada el cuerpo de vuelta a la casa y ahí ocurre el final del cuento."
-    },
-    datoArqueologico: {
-      tipo: "dato",
-      titulo: "¿Qué es un chac mool en la realidad?",
-      texto: "Es un tipo de escultura prehispánica: una figura masculina reclinada, con la cabeza girada y un recipiente sobre el vientre, donde se depositaban ofrendas. Aparece en sitios toltecas y mayas como Tula y Chichén Itzá, y se la asocia al culto del agua y la lluvia. El nombre «Chac Mool» no es antiguo: se lo puso en el siglo XIX el explorador Augustus Le Plongeon."
-    },
-    porQueImporta: {
-      tipo: "interpretacion",
-      texto: "Fuentes toma una pieza de museo y la mete a una casa de clase media. Todo el cuento sale de ahí: qué pasa cuando el pasado deja de ser adorno."
-    }
+    subtitulo: "Cuento · Los días enmascarados · 1954",
+    tarjetas: [
+      {
+        tipo: "hecho",
+        clave: "LA COMPRA",
+        breve: "Filiberto compra una réplica y la baja al sótano",
+        detalle: "Es un empleado de oficina aficionado al arte indígena. La figura, de tamaño natural, queda instalada en el sótano de su casa."
+      },
+      {
+        tipo: "hecho",
+        clave: "EL AGUA",
+        breve: "Una cañería rota inunda el sótano",
+        detalle: "Con la humedad, según su diario, la piedra se ablanda y la figura empieza a moverse."
+      },
+      {
+        tipo: "hecho",
+        clave: "LA CAÍDA",
+        breve: "Chac Mool toma la casa; Filiberto muere ahogado",
+        detalle: "Pierde su empleo, huye a Acapulco y muere en el mar. Un compañero de oficina lleva el cuerpo de vuelta a la casa."
+      },
+      {
+        tipo: "dato",
+        clave: "¿QUÉ ES?",
+        breve: "Un chac mool real es una escultura de ofrendas",
+        detalle: "Figura reclinada con un recipiente sobre el vientre, ligada al culto del agua. Está en Tula y Chichén Itzá. El nombre se lo puso un explorador del siglo XIX, no es prehispánico."
+      }
+    ]
   },
 
-  /* ------------------------------------------------------------------
-     4. LA ALINEACIÓN — PERSONAJES
-     ------------------------------------------------------------------ */
+  /* ==================================================================
+     4. LA ALINEACIÓN — PERSONAJES (minijuego de formación)
+     ================================================================== */
   personajes: [
     {
-      id: "filiberto",
-      nombre: "FILIBERTO",
-      dorsal: "10",
-      posicion: "Protagonista",
-      rol: "Empleado de oficina y coleccionista de arte indígena. Compra el Chac Mool y escribe el diario donde se cuenta todo lo extraño. Muere ahogado en Acapulco.",
-      descripcionJuego: "Empleado de oficina y coleccionista. Su diario es la fuente de casi todo el relato."
+      id: "compañero", nombre: "EL COMPAÑERO", dorsal: "1",
+      puesto: "ARQUERO", posicion: { x: 9, y: 50 },
+      funcion: "Cierra el relato",
+      detalle: "Compañero de oficina de Filiberto. Recupera el cuerpo y el cuaderno, lo lee en el viaje de vuelta y narra el final."
     },
     {
-      id: "chacmool",
-      nombre: "CHAC MOOL",
-      dorsal: "9",
-      posicion: "Antagonista / figura",
-      rol: "Réplica de piedra de la figura prehispánica asociada a la lluvia. Según el diario, se ablanda con el agua, cobra vida y va desplazando a Filiberto dentro de su propia casa.",
-      descripcionJuego: "Estatua comprada como adorno que, según el diario, cobra vida y toma el control de la casa."
+      id: "pepe", nombre: "PEPE", dorsal: "8",
+      puesto: "MEDIOCAMPO", posicion: { x: 37, y: 26 },
+      funcion: "Discute la mexicanidad",
+      detalle: "Amigo que aparece dentro del diario. Con él se discuten ideas sobre religión, sacrificio y mentalidad mexicana."
     },
     {
-      id: "narrador",
-      nombre: "EL COMPAÑERO",
-      dorsal: "1",
-      posicion: "Narrador que enmarca",
-      rol: "Compañero de oficina de Filiberto. Recibe la noticia de su muerte, recupera el cuerpo y el cuaderno, lo lee durante el viaje de regreso y cierra el cuento con lo que ve al llegar a la casa.",
-      descripcionJuego: "Recupera el cuerpo y el cuaderno de Filiberto, lo lee y cierra el relato."
+      id: "filiberto", nombre: "FILIBERTO", dorsal: "10",
+      puesto: "ENGANCHE", posicion: { x: 52, y: 72 },
+      funcion: "Compra y escribe el diario",
+      detalle: "Protagonista. Empleado de oficina y coleccionista. Su diario es la fuente de casi todo lo que sabemos."
     },
     {
-      id: "pepe",
-      nombre: "PEPE",
-      dorsal: "8",
-      posicion: "Personaje secundario",
-      rol: "Amigo de Filiberto que aparece dentro del diario. Con él se discuten ideas sobre religión, sacrificio y mentalidad mexicana, tema que después se vuelve clave en el cuento.",
-      descripcionJuego: "Amigo de Filiberto; con él se discuten ideas sobre religión y mentalidad mexicana."
+      id: "chacmool", nombre: "CHAC MOOL", dorsal: "9",
+      puesto: "DELANTERO", posicion: { x: 80, y: 44 },
+      funcion: "Despierta y toma la casa",
+      detalle: "Réplica del dios de la lluvia. Según el diario cobra vida y va desplazando a Filiberto dentro de su propia casa."
     }
   ],
 
-  /* ------------------------------------------------------------------
-     5. COMIENZA EL PARTIDO — CONFLICTO, NARRADOR, AMBIENTE
-     ------------------------------------------------------------------ */
+  /* ==================================================================
+     5. CONFLICTO Y AMBIENTE (el narrador se juega en un minijuego)
+     ================================================================== */
   partido: {
     conflicto: {
       tipo: "hecho",
-      titulo: "CONFLICTO CENTRAL",
-      texto: "Un hombre compra el pasado como objeto de decoración y el objeto se niega a comportarse como objeto. La casa se convierte en una disputa de poder: quién manda, quién sirve, quién ocupa el sótano."
-    },
-    narrador: {
-      tipo: "hecho",
-      titulo: "TIPO DE NARRADOR",
-      texto: "Hay dos voces. Un narrador protagonista externo al hecho fantástico —el compañero de oficina— que abre y cierra el cuento en primera persona. Dentro de él va el diario de Filiberto, también en primera persona. Todo lo sobrenatural se cuenta desde el diario.",
-      extra: {
-        tipo: "interpretacion",
-        texto: "Esa estructura es una defensa: lo increíble siempre llega filtrado por un cuaderno escrito por un hombre que estaba perdiendo el control."
-      }
+      clave: "CONFLICTO",
+      breve: "Compró el pasado como adorno. El adorno no obedece.",
+      detalle: "La casa se vuelve una disputa de poder: quién manda, quién sirve y quién termina ocupando el sótano."
     },
     ambiente: {
       tipo: "hecho",
-      titulo: "AMBIENTE",
-      texto: "Ciudad de México a mediados del siglo XX: oficina, tranvía, vida de clase media. El espacio decisivo es la casa y, dentro de ella, el sótano inundado. Al final aparece Acapulco, el mar y la Semana Santa.",
-      extra: {
-        tipo: "interpretacion",
-        texto: "El ambiente baja: de la oficina a la casa, de la casa al sótano. Mientras más baja el escenario, más manda Chac Mool."
-      }
+      clave: "AMBIENTE",
+      breve: "Oficina → casa → sótano → mar",
+      detalle: "Ciudad de México a mediados del siglo XX. Mientras más baja el escenario, más manda Chac Mool. Al final, Acapulco y el mar."
     }
   },
 
-  /* ------------------------------------------------------------------
-     6. ANÁLISIS LITERARIO (el corazón de la pauta)
-     ------------------------------------------------------------------ */
+  /* ==================================================================
+     6. ANÁLISIS LITERARIO
+     ================================================================== */
   analisis: {
 
     tema: {
       minuto: 12,
       rotulo: "MINUTO 12 — PRIMER ATAQUE",
       titulo: "TEMA PRINCIPAL",
-      enunciado: "El regreso del pasado prehispánico a un México moderno que creía haberlo dejado en la vitrina.",
+      frase: "El pasado prehispánico vuelve a un México que lo creía guardado en la vitrina.",
       puntos: [
-        { tipo: "hecho", texto: "Filiberto colecciona piezas indígenas por gusto estético, no por creencia." },
-        { tipo: "hecho", texto: "La figura del dios entra a la casa como mercancía: comprada, transportada, instalada." },
-        { tipo: "hecho", texto: "Cuando el agua llega al sótano, esa mercancía empieza a comportarse como dios." },
-        { tipo: "interpretacion", texto: "El tema no es «una estatua embrujada»: es qué pasa cuando una cultura trata su origen como decoración." }
+        { tipo: "hecho", clave: "1", breve: "Colecciona sin creer", detalle: "Filiberto compra piezas indígenas por gusto estético, no por fe ni por respeto religioso." },
+        { tipo: "hecho", clave: "2", breve: "El dios entra como mercancía", detalle: "Comprado, transportado e instalado en un sótano: el mismo trato que se le daría a un mueble." },
+        { tipo: "interpretacion", clave: "3", breve: "No es una estatua embrujada", detalle: "El tema es qué pasa cuando una cultura trata su propio origen como decoración." }
       ]
     },
 
@@ -214,228 +208,251 @@ const CONTENIDO = {
       minuto: 58,
       rotulo: "MINUTO 58 — CONTRAATAQUE",
       titulo: "PROBLEMÁTICA",
-      enunciado: "Apropiarse del pasado sin comprenderlo: coleccionar un dios y pretender seguir siendo el dueño de la casa.",
+      frase: "Apropiarse del pasado sin comprenderlo.",
       puntos: [
-        { tipo: "hecho", texto: "Filiberto elige la pieza como objeto de valor y prestigio, y la guarda abajo, fuera de la vista." },
-        { tipo: "hecho", texto: "A medida que Chac Mool se impone, Filiberto pierde su rutina, su trabajo y finalmente su casa." },
-        { tipo: "hecho", texto: "Los papeles se invierten: el dueño empieza a servir a lo que compró." },
-        { tipo: "interpretacion", texto: "La problemática es cultural, no doméstica: el cuento pregunta si un país puede exhibir su pasado en museos y al mismo tiempo negarse a convivir con él." }
+        { tipo: "hecho", clave: "1", breve: "Lo guarda abajo, fuera de la vista", detalle: "La pieza vale como objeto de prestigio, pero vive en el sótano: presente y escondida a la vez." },
+        { tipo: "hecho", clave: "2", breve: "El dueño empieza a servir", detalle: "A medida que Chac Mool se impone, Filiberto pierde su rutina, su trabajo y su casa." },
+        { tipo: "interpretacion", clave: "3", breve: "La pregunta es cultural, no doméstica", detalle: "¿Puede un país exhibir su pasado en museos y al mismo tiempo negarse a convivir con él?" }
       ]
     },
 
     simbolo: {
       minuto: 63,
       rotulo: "MINUTO 63 — EL PASADO ENTRA A LA CANCHA",
-      titulo: "SÍMBOLO CENTRAL: EL AGUA",
-      enunciado: "El agua es el hilo que conecta todo el cuento: entra como falla doméstica, despierta a la piedra y termina matando a Filiberto.",
-      recorrido: [
-        { etiqueta: "1. La filtración", tipo: "hecho", texto: "Una cañería rota inunda el sótano donde está la estatua." },
-        { etiqueta: "2. El despertar",  tipo: "hecho", texto: "Con la humedad, la piedra se ablanda y la figura empieza a moverse." },
-        { etiqueta: "3. La exigencia",  tipo: "hecho", texto: "Chac Mool necesita agua y la casa se organiza alrededor de esa necesidad." },
-        { etiqueta: "4. El mar",        tipo: "hecho", texto: "Filiberto muere ahogado en Acapulco, en el elemento del dios de la lluvia." }
-      ],
-      lectura: {
+      titulo: "EL AGUA",
+      frase: "El pasado no vuelve con truenos: vuelve por una cañería mal mantenida.",
+      recurso: {
         tipo: "interpretacion",
-        texto: "El agua es la vía de entrada de lo sagrado a lo cotidiano. Y es exacta como símbolo porque entra por donde nadie la vigila: no por un ritual, sino por una cañería mal mantenida. El pasado no vuelve con truenos, vuelve por una falla de la casa."
-      },
-      recursoNarrativo: {
-        tipo: "interpretacion",
-        titulo: "RECURSO NARRATIVO: EL DIARIO",
-        texto: "Además del símbolo, el cuento usa un recurso clave: el diario dentro del relato. Permite que la transformación se cuente día a día, con la letra cada vez más descompuesta, y deja siempre abierta la duda de si Filiberto enloqueció."
+        clave: "RECURSO",
+        breve: "Y todo se cuenta en un diario",
+        detalle: "El diario permite ver la transformación día a día, con la letra cada vez más descompuesta, y deja siempre abierta la duda de si Filiberto enloqueció."
       }
     },
 
     interpretacion: {
       minuto: 78,
       rotulo: "MINUTO 78 — JUGADA CLAVE",
-      titulo: "NUESTRA INTERPRETACIÓN",
-      tesis: "Chac Mool no se vuelve humano: se vuelve Filiberto. Lo que el cuento narra no es la resurrección de un dios, sino su degradación al contacto con la vida moderna.",
-      desarrollo: [
-        {
-          tipo: "interpretacion",
-          titulo: "1. La idea",
-          texto: "El terror del cuento no está en que la piedra despierte. Está en lo que la piedra se convierte cuando despierta: no en un dios temible, sino en un señor decadente que vive de rutinas prestadas."
-        },
-        {
-          tipo: "hecho",
-          titulo: "2. Dónde se ve en el cuento",
-          texto: "Chac Mool se apropia de la bata de casa de Filiberto, de sus lociones, de sus horarios y de su espacio. Su piel se ve envejecida y su aspecto se vuelve grotesco: el dios adopta las costumbres del hombre que lo compró."
-        },
-        {
-          tipo: "hecho",
-          titulo: "3. El intercambio final",
-          texto: "En la última escena, quien abre la puerta de la casa es una figura de aspecto indígena vestida con bata, que da la orden de bajar el cuerpo de Filiberto al sótano. El sótano era el lugar de la estatua."
-        },
-        {
-          tipo: "interpretacion",
-          titulo: "4. Por eso decimos",
-          texto: "El cuento termina con un cambio de lugares perfecto: el objeto pasó a ser dueño y el dueño pasó a ser objeto guardado. La modernidad no derrota al pasado ni el pasado a la modernidad: se contaminan mutuamente y los dos salen peor."
-        }
-      ],
+      titulo: "ANÁLISIS DEL DT",
+      tesis: "Chac Mool no se vuelve humano: se vuelve Filiberto.",
+      remate: {
+        tipo: "interpretacion",
+        breve: "Al final los lugares se intercambian.",
+        detalle: "El objeto pasó a ser dueño y el dueño pasó a ser objeto guardado. No gana el pasado ni la modernidad: se contaminan y los dos salen peor."
+      },
       contraste: {
         tipo: "interpretacion",
-        texto: "Por eso no nos convence leerlo solo como locura de Filiberto: si todo fuera delirio del diario, la escena final —narrada por el compañero, que nunca leyó nada raro con sus propios ojos hasta ese momento— no tendría por qué existir."
+        clave: "¿Y SI FUE LOCURA?",
+        breve: "Por qué no leemos todo como delirio",
+        detalle: "Si todo fuera delirio del diario, la escena final —narrada por el compañero, que hasta ahí mantenía la lectura racional— no tendría por qué existir."
       }
     }
   },
 
-  /* ------------------------------------------------------------------
-     7. LA JUGADA CLAVE — FRAGMENTOS PARA LEER EN VOZ ALTA
+  /* ==================================================================
+     7. FRAGMENTOS PARA LEER EN VOZ ALTA
      ------------------------------------------------------------------
-     ¡ATENCIÓN! No hay citas inventadas. Peguen el texto exacto de su
-     edición en "texto" y cambien pendiente a false.
-     También pueden pegarlo desde la presentación con el botón
-     "PEGAR FRAGMENTO" (se guarda en este navegador).
-     ------------------------------------------------------------------ */
+     Peguen aquí el texto exacto de su edición y cambien pendiente a false.
+     También se puede pegar desde la presentación (botón PEGAR FRAGMENTO).
+     ================================================================== */
   fragmentos: [
     {
       id: "final",
       pendiente: true,
       texto: "[INSERTAR AQUÍ FRAGMENTO EXACTO DEL CUENTO]",
-      ubicacion: "Últimas líneas del cuento: el compañero llega con el cuerpo y le abre la puerta la figura en bata de casa.",
-      duracion: "≈ 30 segundos de lectura",
-      porQue: "Porque en esas líneas el cuento cambia de dueño. Hasta ahí todo lo sobrenatural venía del diario de Filiberto; aquí lo ve el narrador que había mantenido la lectura racional. Es el momento exacto en que el intercambio de lugares se vuelve un hecho del relato."
+      ubicacion: "Últimas líneas: el compañero llega con el cuerpo y le abre la puerta la figura en bata de casa.",
+      duracion: "≈ 30 segundos",
+      porQue: "Porque ahí el cuento cambia de dueño: lo sobrenatural sale del diario y lo ve el narrador que mantenía la lectura racional."
     },
     {
       id: "agua",
       pendiente: true,
       texto: "[INSERTAR AQUÍ FRAGMENTO EXACTO DEL CUENTO]",
-      ubicacion: "Entrada del diario donde Filiberto anota la cañería rota / la humedad del sótano y los primeros cambios de la estatua.",
-      duracion: "≈ 20 segundos de lectura",
-      porQue: "Fragmento de reserva: sirve para mostrar el símbolo del agua funcionando en el texto mismo."
+      ubicacion: "Entrada del diario sobre la cañería rota y la humedad del sótano.",
+      duracion: "≈ 20 segundos",
+      porQue: "Fragmento de reserva: muestra el símbolo del agua funcionando en el texto mismo."
     }
   ],
 
-  /* ------------------------------------------------------------------
-     8. FINAL DEL PARTIDO — RECOMENDACIÓN
-     ------------------------------------------------------------------ */
+  /* ==================================================================
+     8. CIERRE
+     ================================================================== */
   cierre: {
     veredicto: "SÍ, LO RECOMENDAMOS",
     argumentos: [
-      {
-        tipo: "interpretacion",
-        titulo: "Porque se puede ver el mecanismo funcionando",
-        texto: "En pocas páginas uno alcanza a ver cómo un relato realista se quiebra hacia lo fantástico sin trucos: basta una cañería rota y un diario."
-      },
-      {
-        tipo: "interpretacion",
-        titulo: "Porque discute una identidad, no un fantasma",
-        texto: "Detrás del susto hay una pregunta seria sobre qué hace un país con su pasado indígena cuando lo convierte en adorno."
-      },
-      {
-        tipo: "interpretacion",
-        titulo: "Porque la ambigüedad no se resuelve",
-        texto: "El cuento nunca dice si Filiberto enloqueció. Esa duda es lo que lo mantiene vivo después de leerlo, y es justo lo que lo hace discutible en clase."
-      },
-      {
-        tipo: "interpretacion",
-        titulo: "Advertencia honesta",
-        texto: "Si alguien busca una explicación final y ordenada, va a quedar incómodo. El cuento se cierra sin explicar, y esa incomodidad es deliberada."
-      }
+      { tipo: "interpretacion", clave: "01", breve: "Se ve el mecanismo funcionando", detalle: "En pocas páginas uno alcanza a ver cómo un relato realista se quiebra hacia lo fantástico sin trucos: basta una cañería rota y un diario." },
+      { tipo: "interpretacion", clave: "02", breve: "Discute una identidad, no un fantasma", detalle: "Detrás del susto hay una pregunta seria sobre qué hace un país con su pasado indígena cuando lo convierte en adorno." },
+      { tipo: "interpretacion", clave: "03", breve: "La ambigüedad no se resuelve", detalle: "El cuento nunca dice si Filiberto enloqueció, y esa duda es lo que lo mantiene vivo después de leerlo." },
+      { tipo: "interpretacion", clave: "PERO", breve: "Advertencia honesta", detalle: "Si alguien busca una explicación final y ordenada, va a quedar incómodo. El cuento se cierra sin explicar, y eso es deliberado." }
     ],
     frase: "El pasado no volvió: nunca se había ido del sótano."
   },
 
-  /* ------------------------------------------------------------------
+  /* ==================================================================
      9. CONFERENCIA DE PRENSA
-     ------------------------------------------------------------------ */
+     ================================================================== */
   conferencia: {
-    pregunta: "Si al final Chac Mool termina convertido en un hombre decadente y Filiberto termina convertido en un cuerpo que se guarda en el sótano, ¿quién fue realmente derrotado en este cuento?",
+    pregunta: "Chac Mool termina convertido en un hombre decadente y Filiberto en un cuerpo que se guarda en el sótano. ¿Quién fue derrotado en este cuento?",
     apoyos: [
       "¿Es Chac Mool el monstruo, o lo es la casa que lo obligó a volverse humano?",
       "¿Se puede coleccionar el propio pasado sin terminar ocupando su lugar?",
       "¿El cuento da miedo por lo sobrenatural o por lo que muestra de Filiberto?"
-    ],
-    nota: "Dejar hablar al curso. No cerrar la pregunta: el cuento tampoco la cierra."
+    ]
   },
 
-  /* ------------------------------------------------------------------
-     10. MINIJUEGOS
-     ------------------------------------------------------------------ */
+  /* ==================================================================
+     10. LOS 8 MOMENTOS INTERACTIVOS
+     ================================================================== */
   minijuegos: {
 
-    // MINIJUEGO 2 — ENTRETIEMPO
+    /* --- 2 · ¿QUIÉN LO CUENTA? (tipo de narrador) ------------------ */
+    narrador: {
+      titulo: "¿QUIÉN LO CUENTA?",
+      instruccion: "Manden cada hecho a la voz que lo narra.",
+      voces: [
+        { id: "diario", nombre: "EL DIARIO DE FILIBERTO", icono: "📓" },
+        { id: "companero", nombre: "EL COMPAÑERO", icono: "🎙️" }
+      ],
+      hechos: [
+        { texto: "La estatua se ablanda con la humedad", voz: "diario" },
+        { texto: "El cuerpo de Filiberto vuelve en autobús", voz: "companero" },
+        { texto: "Chac Mool exige agua todas las noches", voz: "diario" },
+        { texto: "Alguien abre la puerta de la casa al final", voz: "companero" }
+      ],
+      cierre: "Todo lo sobrenatural viene del diario. El compañero solo ve el final: por eso el cuento nunca se cierra del todo."
+    },
+
+    /* --- 3 · ENTRETIEMPO ------------------------------------------- */
     entretiempo: {
-      titulo: "¿QUÉ ESTÁ PASANDO EN EL PARTIDO?",
-      pregunta: "Se rompe una cañería y el sótano se inunda. ¿Qué está ocurriendo realmente en el relato?",
+      pregunta: "Se rompe una cañería y el sótano se inunda. ¿Qué está pasando realmente?",
       opciones: [
-        {
-          texto: "Un accidente doméstico que explica de forma racional la humedad de la estatua.",
-          correcta: false,
-          feedback: "Es una lectura posible, pero se queda corta: el cuento insiste demasiado en el agua como para que sea solo un desperfecto."
-        },
-        {
-          texto: "El elemento del dios entra a la casa: el agua es la vía por la que despierta el pasado.",
-          correcta: false,
-          feedback: "Va en la dirección correcta, pero deja fuera la mitad del mecanismo: el cuento nunca elimina la explicación racional."
-        },
-        {
-          texto: "Las dos cosas a la vez, y esa ambigüedad es justamente el mecanismo del cuento.",
-          correcta: true,
-          feedback: "Exacto. Lo fantástico aquí funciona porque las dos lecturas siguen en pie: una cañería rota y un dios que despierta ocupan el mismo hecho."
-        }
+        { texto: "Un accidente doméstico y nada más", correcta: false, feedback: "Se queda corto: el cuento insiste demasiado en el agua." },
+        { texto: "El dios despierta por su elemento", correcta: false, feedback: "Va bien encaminado, pero deja fuera la explicación racional, que el cuento nunca elimina." },
+        { texto: "Las dos cosas a la vez", correcta: true, feedback: "Exacto: las dos lecturas siguen en pie sobre el mismo hecho." }
       ],
-      explicacion: "Fuentes construye lo fantástico sin obligar a elegir. Cada suceso extraño tiene una explicación cotidiana disponible —humedad, cansancio, alcohol, locura— y una explicación sobrenatural. El relato no descarta ninguna."
+      explicacion: "Lo fantástico funciona porque no obliga a elegir: cada suceso extraño tiene explicación cotidiana y sobrenatural al mismo tiempo."
     },
 
-    // MINIJUEGO 3 — VAR LITERARIO
+    /* --- 4 · EL AGUA SUBE (ordenar el símbolo) --------------------- */
+    agua: {
+      titulo: "EL AGUA SUBE",
+      instruccion: "Ordenen el recorrido del agua. Cada acierto la hace subir.",
+      pasos: [
+        { orden: 1, etiqueta: "La filtración", texto: "Una cañería rota inunda el sótano" },
+        { orden: 2, etiqueta: "El despertar", texto: "La piedra se ablanda y la figura se mueve" },
+        { orden: 3, etiqueta: "La exigencia", texto: "La casa se organiza para darle agua" },
+        { orden: 4, etiqueta: "El mar", texto: "Filiberto muere ahogado en Acapulco" }
+      ],
+      cierre: "Entra por una falla doméstica y termina matándolo en el mar: el agua es la vía del dios."
+    },
+
+    /* --- 5 · VAR LITERARIO ----------------------------------------- */
     var: {
-      titulo: "VAR LITERARIO",
-      escena: "Chac Mool aparece usando la bata de casa de Filiberto y sus lociones. Su piel se ve envejecida y su aspecto, cada vez más deteriorado.",
-      pregunta: "¿Qué representa principalmente esta escena?",
+      escena: "Chac Mool usa la bata de casa de Filiberto y sus lociones. Su piel se ve envejecida.",
+      pregunta: "¿Qué representa esta escena?",
       opciones: [
-        {
-          texto: "Que la estatua está enferma y va a morir pronto.",
-          correcta: false,
-          feedback: "El deterioro no apunta a una enfermedad: apunta a un contagio de costumbres."
-        },
-        {
-          texto: "Que lo sagrado se degrada al entrar en la vida moderna: el dios se contamina de lo humano.",
-          correcta: true,
-          feedback: "Sí. El dios no impone su mundo: adopta el del hombre que lo compró, y al hacerlo deja de ser dios."
-        },
-        {
-          texto: "Que Filiberto disfrazó la estatua para convencerse de que estaba viva.",
-          correcta: false,
-          feedback: "El diario no lo presenta así; y esa lectura anularía el final, donde el narrador ve la figura por sí mismo."
-        }
+        { texto: "Que la estatua está enferma", correcta: false, feedback: "El deterioro no es enfermedad: es contagio de costumbres." },
+        { texto: "Que lo sagrado se degrada al entrar en la vida moderna", correcta: true, feedback: "Sí: el dios adopta el mundo del hombre que lo compró y deja de ser dios." },
+        { texto: "Que Filiberto la disfrazó", correcta: false, feedback: "Eso anularía el final, donde el narrador ve la figura por sí mismo." }
       ],
-      resolucion: "REVISIÓN CONFIRMADA — LA JUGADA ES VÁLIDA",
-      explicacion: "La bata y la loción no son detalles cómicos: son la prueba de que el intercambio ya ocurrió. Chac Mool no conquista la casa desde afuera, la conquista volviéndose su habitante."
+      resolucion: "REVISIÓN CONFIRMADA"
     },
 
-    // MINIJUEGO 4 — PREDICCIÓN DEL CURSO
+    /* --- 6 · PREDICCIÓN DEL CURSO ---------------------------------- */
     prediccion: {
-      titulo: "¿USTEDES QUÉ CREEN?",
-      pregunta: "Antes de revelar nuestra lectura: ¿qué es «Chac Mool» en el fondo?",
+      pregunta: "¿Qué es «Chac Mool» en el fondo?",
       opciones: [
-        { clave: "A", texto: "Un cuento de terror: un dios sobrenatural invade la casa de un hombre común." },
-        { clave: "B", texto: "Un caso clínico: Filiberto enloquece y su diario registra el delirio." },
-        { clave: "C", texto: "Un intercambio de lugares: el dios se humaniza mientras el hombre se vuelve cosa." }
+        { clave: "A", texto: "Terror: un dios invade una casa" },
+        { clave: "B", texto: "Locura: Filiberto delira y lo escribe" },
+        { clave: "C", texto: "Intercambio: el dios se humaniza y el hombre se vuelve cosa" }
       ],
       nota: "Voten a mano alzada. Marquen la más votada y sigan."
+    },
+
+    /* --- 7 · ARMAR LA JUGADA (interpretación propia) --------------- */
+    jugada: {
+      titulo: "ARMEN LA JUGADA DEL GOL",
+      instruccion: "Toquen las tres pruebas en orden para armar nuestro argumento.",
+      pases: [
+        {
+          orden: 1, etiqueta: "LA BATA", tipo: "hecho",
+          breve: "Chac Mool usa la ropa y las lociones de Filiberto",
+          detalle: "No impone su mundo: adopta el del hombre que lo compró. Ahí empieza a dejar de ser dios."
+        },
+        {
+          orden: 2, etiqueta: "EL DESGASTE", tipo: "hecho",
+          breve: "Filiberto pierde rutina, empleo y casa",
+          detalle: "Mientras el dios se acomoda arriba, el dueño se va quedando sin lugar propio."
+        },
+        {
+          orden: 3, etiqueta: "EL SÓTANO", tipo: "hecho",
+          breve: "Al final, el cuerpo de Filiberto baja al sótano",
+          detalle: "El sótano era el lugar de la estatua. Quien da la orden es la figura vestida con bata."
+        }
+      ],
+      gol: "El objeto pasó a ser dueño; el dueño pasó a ser objeto guardado."
+    },
+
+    /* --- 8 · TANDA DE PENALES (repaso final) ----------------------- */
+    penales: {
+      titulo: "TANDA DE PENALES",
+      instruccion: "Cinco preguntas al curso. Cada acierto es un gol.",
+      tiros: [
+        {
+          pregunta: "¿Quién narra el final del cuento?",
+          opciones: ["El compañero de oficina", "Filiberto desde el diario"],
+          correcta: 0,
+          nota: "El diario ya terminó: el final lo ve el compañero."
+        },
+        {
+          pregunta: "¿Por dónde entra el agua a la casa?",
+          opciones: ["Por una tormenta", "Por una cañería rota"],
+          correcta: 1,
+          nota: "Una falla doméstica, no un prodigio."
+        },
+        {
+          pregunta: "¿Qué le pasa a Chac Mool mientras manda?",
+          opciones: ["Se vuelve más temible", "Se va humanizando y deteriorando"],
+          correcta: 1,
+          nota: "Bata, lociones, piel envejecida."
+        },
+        {
+          pregunta: "¿Dónde muere Filiberto?",
+          opciones: ["Ahogado en Acapulco", "En el sótano de su casa"],
+          correcta: 0,
+          nota: "En el mar: el elemento del dios de la lluvia."
+        },
+        {
+          pregunta: "¿Qué hace que el cuento sea fantástico?",
+          opciones: ["Que la duda nunca se resuelve", "Que aparece un monstruo"],
+          correcta: 0,
+          nota: "Las dos lecturas conviven hasta el final."
+        }
+      ]
     }
   },
 
-  /* ------------------------------------------------------------------
+  /* ==================================================================
      11. NOTAS DEL MODO PRESENTADOR (tecla P)
-     ------------------------------------------------------------------ */
+     Aquí va lo largo: es lo que ustedes dicen hablando.
+     ================================================================== */
   notas: {
-    portada:      "Saludar, presentar el formato: exponemos «Chac Mool» como si fuera un partido de Mundial. Avisar que el curso va a participar 4 veces.",
-    previa:       "Explicar el México de mediados del siglo XX: modernización, burocracia, el pasado indígena convertido en patrimonio y también en mercancía.",
-    dt:           "Presentar a Fuentes: diplomático, boom latinoamericano, obsesión con la historia de México. Mencionar que «Chac Mool» es de su primer libro (1954).",
-    figura:       "Dar la síntesis del cuento sin spoilear el final. Explicar qué es un chac mool arqueológico (figura reclinada, ofrendas, culto al agua).",
-    alineacion:   "Presentar a los 4 personajes. Después lanzar el minijuego: pedir al curso que ayude a emparejar. No demorar más de 2 minutos.",
-    inicio:       "Conflicto central, tipo de narrador (doble: compañero + diario) y ambiente. El punto fuerte es el narrador: todo lo raro viene del diario.",
-    tema:         "Tema principal. Insistir: no es «estatua embrujada», es el pasado tratado como decoración.",
-    entretiempo:  "Minijuego 2. Dejar que voten, mostrar la respuesta igual y explicar la ambigüedad (las dos lecturas conviven).",
-    problematica: "Problemática: apropiarse del pasado sin comprenderlo. Marcar la inversión de roles amo/objeto.",
-    varLiterario: "Símbolo del agua + minijuego VAR. Aquí explicamos el recorrido del agua: cañería → sótano → exigencia → mar.",
-    prediccion:   "Votación a mano alzada. Marcar la opción más votada con el mouse o los números 1/2/3.",
-    interpretacion: "Nuestra interpretación argumentada. Ir por los 4 pasos: idea, dónde se ve, intercambio final, conclusión.",
-    jugadaClave:  "LECTURA EN VOZ ALTA. Leer el fragmento pausado. Después explicar en una frase por qué lo elegimos.",
-    cierre:       "Recomendación argumentada: mecanismo fantástico, identidad, ambigüedad. Incluir la advertencia honesta.",
-    conferencia:  "Pregunta al curso en pantalla completa. Dar tiempo real de discusión. No responderla nosotros primero.",
-    final:        "Cierre. Agradecer y dejar la frase final en pantalla."
+    portada: "Presentar el formato: exponemos «Chac Mool» como un partido de Mundial. El curso participa 8 veces. Avisar que van a votar y responder.",
+    previa: "México de mediados del siglo XX: modernización, burocracia, y un pasado indígena que el Estado exalta en museos mientras se vende como mercancía en los mercados. Tocar las tarjetas para mostrar el detalle.",
+    dt: "Fuentes: 1928–2012, diplomático, boom latinoamericano, Cervantes 1987. «Chac Mool» está en su primer libro, Los días enmascarados (1954). Su obsesión: la historia de México como personaje activo.",
+    figura: "Recorrer las cuatro tarjetas: la compra, el agua, la caída, y qué es un chac mool real (figura reclinada con recipiente para ofrendas, Tula y Chichén Itzá; el nombre lo puso Le Plongeon en el siglo XIX).",
+    alineacion: "Arrastrar cada personaje a su puesto. Aprovechar para presentar a los cuatro. El arquero es el compañero de oficina: cierra el relato, y eso importa después.",
+    narrador: "Minijuego del narrador. Conclusión que hay que decir en voz alta: todo lo sobrenatural viene del diario de Filiberto; el compañero solo ve el final. Por eso el cuento nunca se cierra.",
+    tema: "Tema principal. Insistir: no es «una estatua embrujada», es qué pasa cuando una cultura trata su origen como decoración.",
+    entretiempo: "Dejar votar, mostrar la respuesta igual y explicar la ambigüedad: las dos lecturas conviven sobre el mismo hecho.",
+    problematica: "Problemática: apropiarse del pasado sin comprenderlo. Marcar la inversión de roles: el dueño termina sirviendo a lo que compró.",
+    simbolo: "Ordenar el recorrido del agua. La frase clave: el pasado no vuelve con truenos, vuelve por una cañería mal mantenida. Mencionar también el diario como recurso narrativo.",
+    varLiterario: "VAR: la bata y las lociones no son un chiste, son la prueba de que el intercambio ya ocurrió.",
+    prediccion: "Votación a mano alzada entre las tres lecturas. Marcar la más votada. No adelantar la nuestra.",
+    interpretacion: "Armar la jugada tocando las tres pruebas en orden. Después decir la tesis con nuestras palabras: Chac Mool no se vuelve humano, se vuelve Filiberto.",
+    jugadaClave: "LECTURA EN VOZ ALTA. Leer pausado. Después explicar en una frase por qué elegimos este fragmento.",
+    cierre: "Recomendación: se ve el mecanismo fantástico, discute una identidad, y la ambigüedad no se resuelve. Incluir la advertencia honesta.",
+    penales: "Tanda de penales: cinco preguntas rápidas al curso. Es repaso, no evaluación. Que respondan a viva voz y marcamos.",
+    conferencia: "Pregunta al curso en pantalla completa. Dar tiempo real de discusión y no responderla nosotros primero.",
+    final: "Cierre. Agradecer y dejar la frase final en pantalla."
   }
 };

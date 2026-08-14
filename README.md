@@ -3,7 +3,9 @@
 Juego web interactivo para exponer el cuento **«Chac Mool»**, de **Carlos Fuentes**
 (publicado en *Los días enmascarados*, 1954), con formato de transmisión de Copa del Mundo.
 
-Son 16 etapas, 4 minijuegos y un marcador que termina en **MÉXICO 4 – 0 LECTURA SUPERFICIAL**.
+Son 18 etapas, **8 momentos jugables** y un marcador que termina en **MÉXICO 4 – 0 LECTURA SUPERFICIAL**.
+En pantalla hay poco texto a propósito: se ve un titular corto y el detalle solo aparece si tocan
+la tarjeta. La explicación larga la hacen ustedes hablando.
 A medida que avanza la historia, la transmisión se va deteriorando: entra lluvia, sube el agua,
 aparece textura de piedra y las luces del estadio empiezan a fallar. Chac Mool se va apoderando
 de la interfaz.
@@ -37,7 +39,7 @@ por código (Web Audio), así que no hay archivos que descargar.
 | `M` · 🔊 | Sonido on/off (arranca siempre en silencio) |
 | `F` · ⛶ | Pantalla completa (`ESC` para salir) |
 | `R` · ⟲ | Reiniciar la exposición |
-| `S` | Atajo: resuelve solo el minijuego de la alineación |
+| `S` | Atajo del expositor: resuelve solo el juego de la etapa (alineación, narrador, agua, jugada) |
 | `Inicio` / `Fin` | Ir a la portada / a la pantalla final |
 
 **Nunca se queda atrapado:** el botón `CONTINUAR` y la tecla `→` funcionan siempre,
@@ -48,7 +50,7 @@ se responda o no un minijuego, y se responda bien o mal.
 1. Abrir en pantalla completa (`F`) en el notebook ya conectado al proyector.
 2. Activar el sonido con `M` (es necesario tocarlo una vez: los navegadores no dejan
    que el audio empiece solo).
-3. Pegar el fragmento del cuento en la etapa 13 (ver punto 4 más abajo).
+3. Pegar el fragmento del cuento en la etapa 14 (ver punto 4 más abajo).
 4. Activar el modo presentador con `P` si quieren ver las notas.
 
 ---
@@ -58,15 +60,16 @@ se responda o no un minijuego, y se responda bien o mal.
 ```
 index.html            Estructura: capas de ambiente, marcador, escena, navegación
 css/base.css          Variables, tipografía, HUD, barra inferior, modo compacto y responsive
-css/broadcast.css     Componentes gráficos: rótulos, fichas, cartas, cancha, minijuegos
+css/broadcast.css     Componentes: rótulos, tarjetas revelables, cancha, fichas, arco
 css/efectos.css       Estadio, lluvia, agua, piedra, grietas, anuncios de GOL, transiciones
 js/contenido.js       ★ TODO EL TEXTO ACADÉMICO. Aquí se edita el contenido.
-js/escenas.js         Las 16 etapas de la exposición
-js/minijuegos.js      Los 4 minijuegos
+js/escenas.js         Las 18 etapas de la exposición
+js/minijuegos.js      Los 8 momentos jugables
 js/efectos.js         Lluvia en canvas, intensidad, cronómetro, anuncios
 js/audio.js           Sonido sintetizado (silbato, gol, VAR, lluvia, ambiente)
 js/fragmentos.js      Guarda en el navegador el fragmento del cuento que peguen
-js/app.js             Motor: navegación, marcador, teclado, modo presentador, ajuste a pantalla
+js/app.js             Motor: navegación, marcador, teclado, tarjetas revelables, ajuste a pantalla
+herramientas/         Script que arma el archivo único (chac-mool-mundial.html)
 GUION.md              Guion de apoyo para exponer, etapa por etapa
 ```
 
@@ -78,35 +81,37 @@ hacer scroll mientras se expone**.
 
 ## 3. Dónde aparece cada punto de la pauta
 
-| Punto de la pauta | Etapa | Qué muestra |
+| Punto de la pauta | Etapa | Cómo aparece |
 |---|---|---|
-| País | **2. PREVIA** | Ficha de la selección México + contexto histórico y cultural |
-| Autor: biografía | **3. EL DT** | Ficha de Carlos Fuentes con datos, trayectoria y premios |
-| Autor: obra y características | **3. EL DT** | Palmarés (6 obras) + rasgos de su literatura |
-| Título y síntesis del cuento | **4. LA FIGURA** | Título, año, libro, síntesis y qué es un chac mool real |
-| Personajes principales | **5. ALINEACIÓN** | 4 tarjetas de personaje + **minijuego 1** |
-| Conflicto central | **6. PITIDO INICIAL** | Panel «conflicto central» |
-| Tipo de narrador | **6. PITIDO INICIAL** | Doble narrador: el compañero + el diario de Filiberto |
-| Ambiente | **6. PITIDO INICIAL** | Ciudad de México, la casa, el sótano, Acapulco |
-| **Tema principal** | **7. MINUTO 12** | Enunciado + 4 puntos con evidencia, sobre esquema táctico |
-| Interacción del público | **8. ENTRETIEMPO** | **Minijuego 2** (interpretación, no memoria) |
-| **Problemática** | **9. MINUTO 58** | Enunciado + 4 puntos + inversión de roles |
-| **Símbolo / recurso narrativo** | **10. VAR LITERARIO** | El agua en 4 etapas + el diario como recurso + **minijuego 3** |
-| Predicción del curso | **11. MINUTO 74** | **Minijuego 4** (votación a mano alzada) |
-| **Interpretación propia** | **12. MINUTO 78** | Tesis + 4 pasos (idea, evidencia, intercambio final, conclusión) |
-| **Lectura en voz alta** | **13. JUGADA CLAVE** | Fragmento aislado + «por qué elegimos este fragmento» |
-| Cierre: ¿lo recomendamos? | **14. MINUTO 90** | Veredicto + 4 argumentos, incluida una advertencia honesta |
-| Pregunta al curso | **15. CONFERENCIA DE PRENSA** | Pregunta de interpretación a pantalla completa |
-| Cierre visual | **16. FINAL** | Marcador 4–0 y frase de cierre |
+| País y contexto | **2. PREVIA** | Ficha de México + 4 tarjetas de contexto que se abren al tocarlas |
+| Autor: biografía | **3. EL DT** | Ficha de Carlos Fuentes + tarjetas de trayectoria |
+| Autor: obra y características | **3. EL DT** | Palmarés de 6 obras + tarjeta «su juego» |
+| Título y síntesis | **4. LA FIGURA** | 4 tarjetas: la compra, el agua, la caída, qué es un chac mool real |
+| Personajes | **5. ALINEACIÓN** | 🎮 **Juego 1**: arrastrar cada personaje a su puesto en la cancha |
+| Tipo de narrador | **6. PITIDO INICIAL** | 🎮 **Juego 2**: mandar cada hecho a la voz que lo narra |
+| Conflicto y ambiente | **6. PITIDO INICIAL** | Dos tarjetas revelables bajo el juego |
+| **Tema principal** | **7. MINUTO 12** | Una frase grande + 3 tarjetas de evidencia |
+| Interacción del público | **8. ENTRETIEMPO** | 🎮 **Juego 3**: pregunta de interpretación |
+| **Problemática** | **9. MINUTO 58** | Una frase grande + 3 tarjetas |
+| **Símbolo** | **10. EL SÍMBOLO** | 🎮 **Juego 4**: ordenar el recorrido del agua; el nivel sube en pantalla |
+| **Recurso narrativo** | **10. EL SÍMBOLO** | Tarjeta «y todo se cuenta en un diario» |
+| Análisis del símbolo | **11. VAR LITERARIO** | 🎮 **Juego 5**: VAR con animación de revisión |
+| Predicción del curso | **12. MINUTO 74** | 🎮 **Juego 6**: votación a mano alzada |
+| **Interpretación propia** | **13. MINUTO 78** | 🎮 **Juego 7**: armar la jugada del gol con 3 pruebas en orden |
+| **Lectura en voz alta** | **14. JUGADA CLAVE** | Fragmento aislado + «por qué este fragmento» |
+| Recomendación | **15. MINUTO 90** | Veredicto + 4 tarjetas de argumento |
+| Repaso con el curso | **16. PENALES** | 🎮 **Juego 8**: tanda de 5 penales |
+| Pregunta al curso | **17. CONFERENCIA** | Pregunta de interpretación a pantalla completa |
+| Cierre visual | **18. FINAL** | Marcador 4–0 y frase de cierre |
 
 ### Los 4 goles
 
 | Gol | Se consigue al… |
 |---|---|
 | ⚽ 1 — Comprender el contexto | Terminar la ficha del DT (etapa 4) |
-| ⚽ 2 — Comprender el conflicto | Acertar el minijuego del entretiempo (o al avanzar, etapa 9) |
-| ⚽ 3 — Interpretar el símbolo | Resolver el VAR literario (etapa 10) |
-| ⚽ 4 — Interpretación propia | Llegar al análisis del DT (etapa 12) |
+| ⚽ 2 — Comprender el conflicto | Acertar el entretiempo (o al avanzar, etapa 9) |
+| ⚽ 3 — Interpretar el símbolo | Resolver el VAR literario (o al avanzar, etapa 12) |
+| ⚽ 4 — Interpretación propia | Armar la jugada del gol (o al avanzar, etapa 14) |
 
 El marcador **siempre** termina 4–0: si el curso falla un minijuego, el gol se anota igual
 al avanzar. El juego no castiga al público, solo celebra cuando acierta.
@@ -118,12 +123,12 @@ al avanzar. El juego no castiga al público, solo celebra cuando acierta.
 **Solo una cosa: el fragmento exacto del cuento para leer en voz alta.**
 
 Este proyecto se construyó **sin el texto del cuento a la vista**, así que no hay
-ninguna cita textual: habría sido inventarla. En la etapa 13 aparece el espacio marcado
+ninguna cita textual: habría sido inventarla. En la etapa 14 aparece el espacio marcado
 `«[INSERTAR AQUÍ FRAGMENTO EXACTO DEL CUENTO]»`.
 
 Dos formas de completarlo:
 
-1. **Desde la presentación** (más fácil): en la etapa 13, botón `✎ PEGAR FRAGMENTO`,
+1. **Desde la presentación** (más fácil): en la etapa 14, botón `✎ PEGAR FRAGMENTO`,
    pegar el texto y `GUARDAR`. Queda guardado en ese navegador.
 2. **En el código** (queda fijo para siempre): abrir `js/contenido.js`, buscar
    `fragmentos:` y reemplazar en el primer elemento:
@@ -155,12 +160,12 @@ Todo el contenido está separado en tres tipos, y en pantalla aparece etiquetado
 Antes de exponer, revisen contra su edición estos puntos concretos (todos son de memoria
 del relato, no citas):
 
-1. **La Lagunilla** como lugar donde Filiberto compra la figura (etapa 4/5).
+1. La **compra de la figura** y el lugar donde ocurre (etapa 4).
 2. La **cañería rota** y la inundación del sótano (etapas 4, 8, 10).
 3. Que Chac Mool use la **bata de casa** y las **lociones** de Filiberto, y su aspecto
-   envejecido (etapas 10 y 12) — es la base de nuestra interpretación.
-4. La **escena final**: quién abre la puerta y la orden de bajar el cuerpo al sótano (etapa 12).
-5. La muerte de Filiberto **ahogado en Acapulco**, en Semana Santa (etapas 4 y 10).
+   envejecido (etapas 11 y 13) — es la base de nuestra interpretación.
+4. La **escena final**: quién abre la puerta y la orden de bajar el cuerpo al sótano (etapa 13).
+5. La muerte de Filiberto **ahogado en Acapulco** (etapas 4 y 10).
 6. El rol de **Pepe** (aparece en el diario discutiendo religión y mentalidad mexicana):
    si en su edición tiene otro peso, ajusten la tarjeta en `js/contenido.js`.
 
